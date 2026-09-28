@@ -6,7 +6,7 @@
  * Version:     2.1.5
  * Author:      ProjectMakers
  * Author URI:  https://projectmakers.de
- * License:     GPLv3
+ * License:     GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: projectmakers-health-endpoint
  * Domain Path: /languages
