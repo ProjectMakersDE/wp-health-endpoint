@@ -6,7 +6,7 @@ ProjectMakers Health Endpoint exposes a small public endpoint that confirms Word
 
 The plugin is designed for public open-source use: public responses stay minimal, diagnostics require a token, and repository documentation uses generic examples only.
 
-The WordPress.org-facing plugin name starts with `ProjectMakers` to avoid a generic directory name. Submit the plugin from a verified ProjectMakers account/email domain.
+The WordPress.org-facing plugin name starts with `ProjectMakers` to avoid a generic directory name.
 
 ## Contents
 
@@ -22,7 +22,6 @@ The WordPress.org-facing plugin name starts with `ProjectMakers` to avoid a gene
 - [Security](#security)
 - [Caching Notes](#caching-notes)
 - [Translation](#translation)
-- [Public Repository Checklist](#public-repository-checklist)
 - [Changelog](#changelog)
 
 ## Features
@@ -286,17 +285,6 @@ Without full-page caching, `/health` is fine.
 ## Translation
 
 The plugin uses WordPress internationalization functions with the `projectmakers-health-endpoint` text domain. English is the source language. Translation files can be added under `languages/`.
-
-## Public Repository Checklist
-
-Before making a fork public, verify:
-
-- The README and public descriptions use English.
-- Examples use `example.com`, placeholders, or generic paths only.
-- No production secrets, API keys, personal access tokens, passwords, private SSH keys, or customer data are committed.
-- No real customer names, internal project names, private domains, or client-specific setup notes are committed.
-- GitHub Actions do not print secrets.
-- Release ZIPs exclude `.git`, `.github`, local build output, and development-only files.
 
 ## Changelog
 
