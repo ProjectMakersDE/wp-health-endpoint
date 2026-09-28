@@ -3,7 +3,7 @@
  * Plugin Name: ProjectMakers Health Endpoint
  * Plugin URI:  https://github.com/ProjectMakersDE/wp-health-endpoint
  * Description: Lightweight public health/uptime endpoint plus internal server monitoring (DB, disk, CPU, RAM) with email alerts and token-protected diagnostics.
- * Version:     2.1.5
+ * Version:     2.1.6
  * Author:      ProjectMakers
  * Author URI:  https://projectmakers.de
  * License:     GPLv3 or later
@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HEALTH_ENDPOINT_VERSION', '2.1.5' );
+define( 'HEALTH_ENDPOINT_VERSION', '2.1.6' );
 define( 'HEALTH_ENDPOINT_FILE', __FILE__ );
 define( 'HEALTH_ENDPOINT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'HEALTH_ENDPOINT_URL', plugin_dir_url( __FILE__ ) );

@@ -190,7 +190,7 @@ Example diagnostics payload:
   "db": "connected",
   "time": "2026-06-04T09:12:00+00:00",
   "detail": {
-    "plugin_version": "2.1.5",
+    "plugin_version": "2.1.6",
     "php_version": "8.4.0",
     "wp_version": "6.7",
     "object_cache": "external",
@@ -287,6 +287,11 @@ Without full-page caching, `/health` is fine.
 The plugin uses WordPress internationalization functions with the `projectmakers-health-endpoint` text domain. English is the source language. Translation files can be added under `languages/`.
 
 ## Changelog
+
+### 2.1.6
+
+- Marked the plugin as tested up to WordPress 7.1.
+- Replaced the license notice with the full GPL-3.0 text and set the license fields to GPLv3 or later.
 
 ### 2.1.5
 
