@@ -78,15 +78,15 @@ All variants return the same JSON unless `format=plain` is used.
 | Variant | URL | Requirement |
 |---|---|---|
 | Pretty | `https://example.com/health` | Pretty permalinks enabled |
-| Query fallback | `https://example.com/?health_check=1` | Always available |
-| REST | `https://example.com/wp-json/health/v1/check` | Always available |
-| REST with plain permalinks | `https://example.com/?rest_route=/health/v1/check` | Always available |
-| Plain text | `https://example.com/?health_check=1&format=plain` | Returns `OK` or `ERROR` |
+| Query fallback | `https://example.com/?projectmakers_health=1` | Always available |
+| REST | `https://example.com/wp-json/projectmakers-health-endpoint/v1/check` | Always available |
+| REST with plain permalinks | `https://example.com/?rest_route=/projectmakers-health-endpoint/v1/check` | Always available |
+| Plain text | `https://example.com/?projectmakers_health=1&format=plain` | Returns `OK` or `ERROR` |
 
 ```bash
-curl -i "https://example.com/?health_check=1"
-curl -s "https://example.com/?health_check=1&format=plain"
-curl -i "https://example.com/wp-json/health/v1/check"
+curl -i "https://example.com/?projectmakers_health=1"
+curl -s "https://example.com/?projectmakers_health=1&format=plain"
+curl -i "https://example.com/wp-json/projectmakers-health-endpoint/v1/check"
 curl -I "https://example.com/health"
 ```
 
@@ -107,7 +107,7 @@ Database unavailable during the request, HTTP `503`:
 Recommended settings:
 
 1. Monitor type: `HTTP(s)` or `HTTP(s) - Keyword`.
-2. URL: `https://example.com/?health_check=1` or `https://example.com/wp-json/health/v1/check`.
+2. URL: `https://example.com/?projectmakers_health=1` or `https://example.com/wp-json/projectmakers-health-endpoint/v1/check`.
 3. Request timeout: at least `10` seconds.
 4. Optional keyword: `"status":"ok"` or `"status": "ok"`.
 5. Accepted status codes: `200` only.
@@ -165,7 +165,7 @@ Detailed diagnostics are disabled unless a token is configured. Without a valid 
 Set a token in `wp-config.php`:
 
 ```php
-define( 'HEALTH_ENDPOINT_TOKEN', 'replace-with-a-long-random-secret' );
+define( 'PROJECTMAKERS_HEALTH_ENDPOINT_TOKEN', 'replace-with-a-long-random-secret' );
 ```
 
 Or set it on the plugin admin page. The admin page also has a **Generate token** button. The constant takes precedence over the stored option.
@@ -190,7 +190,7 @@ Example diagnostics payload:
   "db": "connected",
   "time": "2026-06-04T09:12:00+00:00",
   "detail": {
-    "plugin_version": "2.1.6",
+    "plugin_version": "2.2.0",
     "php_version": "8.4.0",
     "wp_version": "6.7",
     "object_cache": "external",
@@ -237,23 +237,25 @@ Normal visitors receive a simple "Service temporarily unavailable" page.
 
 | Constant | Purpose |
 |---|---|
-| `HEALTH_ENDPOINT_TOKEN` | Diagnostics token. Takes precedence over the admin setting. |
-| `HEALTH_ENDPOINT_SLUG` | Pretty endpoint slug. Default: `health`. |
+| `PROJECTMAKERS_HEALTH_ENDPOINT_TOKEN` | Diagnostics token. Takes precedence over the admin setting. |
+| `PROJECTMAKERS_HEALTH_ENDPOINT_SLUG` | Pretty endpoint slug. Default: `health`. |
 | `DISABLE_WP_CRON` | Disable WP-Cron when using real server cron. |
+
+Releases before 2.2.0 used `HEALTH_ENDPOINT_TOKEN` and `HEALTH_ENDPOINT_SLUG`. Both are still read as a fallback.
 
 ### Filters
 
 | Filter | Purpose |
 |---|---|
-| `health_endpoint_payload` | Customize the full response payload. |
-| `health_endpoint_detail` | Add custom diagnostics fields or checks. |
-| `health_endpoint_status_code` | Override the HTTP status code. |
-| `health_endpoint_token` | Provide the diagnostics token programmatically. |
+| `projectmakers_health_endpoint_payload` | Customize the full response payload. |
+| `projectmakers_health_endpoint_detail` | Add custom diagnostics fields or checks. |
+| `projectmakers_health_endpoint_status_code` | Override the HTTP status code. |
+| `projectmakers_health_endpoint_token` | Provide the diagnostics token programmatically. |
 
 Example:
 
 ```php
-add_filter( 'health_endpoint_detail', function ( $detail ) {
+add_filter( 'projectmakers_health_endpoint_detail', function ( $detail ) {
 	$detail['queue_pending'] = (int) get_option( 'my_queue_pending', 0 );
 	return $detail;
 } );
@@ -276,8 +278,8 @@ Full-page caches can produce false positives for the pretty `/health` URL. A cac
 
 For sites behind WP Super Cache, W3 Total Cache, LiteSpeed Cache, WP Rocket, Varnish, Cloudflare, or a similar full-page cache:
 
-- Monitor `?health_check=1` or the REST route instead of `/health`.
-- Add `/health`, `/?health_check=1`, and `/wp-json/health/*` to the cache bypass list.
+- Monitor `?projectmakers_health=1` or the REST route instead of `/health`.
+- Add `/health`, `/?projectmakers_health=1`, and `/wp-json/projectmakers-health-endpoint/*` to the cache bypass list.
 - Add equivalent bypass rules in reverse proxies or CDN configuration.
 
 Without full-page caching, `/health` is fine.
@@ -286,7 +288,27 @@ Without full-page caching, `/health` is fine.
 
 The plugin uses WordPress internationalization functions with the `projectmakers-health-endpoint` text domain. English is the source language. Translation files can be added under `languages/`.
 
+## Upgrading From 2.1.x
+
+Version 2.2.0 prefixes every name the plugin registers, as required by the WordPress.org plugin guidelines. Settings, monitoring state and the cron event are moved automatically on the first request after the update.
+
+| Before 2.2.0 | From 2.2.0 | Old name still works |
+|---|---|---|
+| `/?health_check=1` | `/?projectmakers_health=1` | yes |
+| `/wp-json/health/v1/check` | `/wp-json/projectmakers-health-endpoint/v1/check` | no |
+| `HEALTH_ENDPOINT_TOKEN`, `HEALTH_ENDPOINT_SLUG` | `PROJECTMAKERS_HEALTH_ENDPOINT_TOKEN`, `PROJECTMAKERS_HEALTH_ENDPOINT_SLUG` | yes |
+| `health_endpoint_*` filters | `projectmakers_health_endpoint_*` filters | no |
+
+The pretty `/health` URL is unchanged. Monitors that use the old REST route must be switched to the new one.
+
 ## Changelog
+
+### 2.2.0
+
+- Prefixed all options, hooks, constants, the cron event, the query variable and the REST namespace with `projectmakers_health_endpoint` or `projectmakers-health-endpoint`, with an automatic upgrade of existing settings.
+- Removed the `shell_exec()` fallback for the CPU core count.
+- Marked the plugin as tested up to WordPress 7.2.
+- Translated the remaining admin labels.
 
 ### 2.1.6
 
@@ -340,7 +362,3 @@ The plugin uses WordPress internationalization functions with the `projectmakers
 
 - Added REST route, query-string fallback, and token-protected diagnostics.
 - Added fail-fast database checks, HEAD support, and optional `db-error.php` drop-in.
-
-### 1.0.3
-
-- Initial public `/health` endpoint with database connection check.

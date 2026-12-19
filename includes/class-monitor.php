@@ -4,7 +4,7 @@
  * interval, keeps a short rolling history for sustained-breach detection, and
  * sends email alerts (with cooldown + optional recovery notice).
  *
- * @package HealthEndpoint
+ * @package ProjectMakersHealthEndpoint
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -13,8 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class ProjectMakers_Health_Endpoint_Monitor {
 
-	const STATE     = 'health_endpoint_state';
-	const CRON_HOOK = 'health_endpoint_cron';
+	const STATE     = 'projectmakers_health_endpoint_state';
+	const CRON_HOOK = 'projectmakers_health_endpoint_cron';
 	const DEFAULT_INTERVAL = 60;
 	const MAX_SAMPLES = 120;
 	const MAX_AGE     = 5400; // 90 min in seconds.
@@ -22,7 +22,7 @@ class ProjectMakers_Health_Endpoint_Monitor {
 	const DISK_CONFIRM  = 2;  // consecutive over-threshold samples before a disk alert.
 	const GAP_TOLERANCE = 150; // max seconds between consecutive breaching samples.
 
-	/** @var Monitor|null */
+	/** @var ProjectMakers_Health_Endpoint_Monitor|null */
 	private static $instance = null;
 
 	public static function instance() {
@@ -57,7 +57,7 @@ class ProjectMakers_Health_Endpoint_Monitor {
 	}
 
 	private static function schedule_name( $seconds ) {
-		return 'health_endpoint_' . (int) $seconds . 's';
+		return 'projectmakers_health_endpoint_' . (int) $seconds . 's';
 	}
 
 	/**

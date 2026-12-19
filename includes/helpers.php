@@ -4,11 +4,36 @@
  * on the host (restrictive open_basedir, non-Linux, disabled functions, etc.) so
  * callers can degrade gracefully.
  *
- * @package HealthEndpoint
+ * @package ProjectMakersHealthEndpoint
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
+}
+
+/**
+ * Read an optional wp-config.php constant of this plugin.
+ *
+ * Looks up PROJECTMAKERS_HEALTH_ENDPOINT_<NAME>. Releases before 2.2.0
+ * documented unprefixed HEALTH_ENDPOINT_<NAME> constants, which are still read
+ * as a fallback so existing sites keep working after the update. The plugin
+ * never defines either constant itself.
+ *
+ * @param string $name Constant suffix, for example 'TOKEN' or 'SLUG'.
+ * @return string|null Trimmed value, or null when neither constant is set.
+ */
+function projectmakers_health_endpoint_config( $name ) {
+	foreach ( array( 'PROJECTMAKERS_HEALTH_ENDPOINT_', 'HEALTH_ENDPOINT_' ) as $prefix ) {
+		$constant = $prefix . $name;
+		if ( defined( $constant ) ) {
+			$value = trim( (string) constant( $constant ) );
+			if ( '' !== $value ) {
+				return $value;
+			}
+		}
+	}
+
+	return null;
 }
 
 /**
@@ -107,23 +132,16 @@ function projectmakers_health_endpoint_cpu_cores() {
 	$cores = 0;
 
 	if ( @is_readable( '/proc/cpuinfo' ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
-		$info = @file_get_contents( '/proc/cpuinfo' ); // phpcs:ignore
+		$info = @file_get_contents( '/proc/cpuinfo' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local kernel file, not a URL.
 		if ( is_string( $info ) && '' !== $info ) {
 			$cores = (int) preg_match_all( '/^processor\s*:/m', $info );
 		}
 	}
 
 	if ( $cores < 1 && @is_readable( '/sys/devices/system/cpu/online' ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
-		$online = @file_get_contents( '/sys/devices/system/cpu/online' ); // phpcs:ignore
+		$online = @file_get_contents( '/sys/devices/system/cpu/online' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local kernel file, not a URL.
 		if ( is_string( $online ) && preg_match( '/-(\d+)\s*$/', trim( $online ), $m ) ) {
 			$cores = (int) $m[1] + 1;
-		}
-	}
-
-	if ( $cores < 1 && function_exists( 'shell_exec' ) ) {
-		$n = @shell_exec( 'nproc 2>/dev/null' ); // phpcs:ignore
-		if ( is_string( $n ) && (int) $n > 0 ) {
-			$cores = (int) $n;
 		}
 	}
 
@@ -173,7 +191,7 @@ function projectmakers_health_endpoint_ram_usage() {
 		return null;
 	}
 
-	$data = @file_get_contents( '/proc/meminfo' ); // phpcs:ignore
+	$data = @file_get_contents( '/proc/meminfo' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local kernel file, not a URL.
 
 	if ( ! is_string( $data ) || '' === $data ) {
 		return null;

@@ -57,6 +57,7 @@ jobs:
             --exclude 'CLAUDE.md' \
             --exclude 'AGENTS.md' \
             --exclude 'GEMINI.md' \
+            --exclude 'docs' \
             --exclude 'build'
 
       - name: Install WordPress

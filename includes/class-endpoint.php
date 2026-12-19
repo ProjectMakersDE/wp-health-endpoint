@@ -1,9 +1,9 @@
 <?php
 /**
- * Public health endpoints: pretty /health, ?health_check=1 fallback, and the
- * REST route. Minimal public payload; token-protected diagnostics on top.
+ * Public health endpoints: pretty /health, ?projectmakers_health=1 fallback,
+ * and the REST route. Minimal public payload; token-protected diagnostics on top.
  *
- * @package HealthEndpoint
+ * @package ProjectMakersHealthEndpoint
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -11,6 +11,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class ProjectMakers_Health_Endpoint_Endpoint {
+
+	/** Query variable used by the pretty rule and the query-string fallback. */
+	const QUERY_VAR = 'projectmakers_health';
+
+	/** REST namespace. */
+	const REST_NAMESPACE = 'projectmakers-health-endpoint/v1';
 
 	/** @var ProjectMakers_Health_Endpoint_Endpoint|null */
 	private static $instance = null;
@@ -35,23 +41,23 @@ class ProjectMakers_Health_Endpoint_Endpoint {
 	 * @return string
 	 */
 	public function slug() {
-		$slug = defined( 'HEALTH_ENDPOINT_SLUG' ) ? (string) HEALTH_ENDPOINT_SLUG : 'health';
+		$slug = (string) projectmakers_health_endpoint_config( 'SLUG' );
 		$slug = trim( $slug, '/' );
 		return '' !== $slug ? $slug : 'health';
 	}
 
 	public function query_vars( $vars ) {
-		$vars[] = 'health_check';
+		$vars[] = self::QUERY_VAR;
 		return $vars;
 	}
 
 	public function register_rewrite_rules() {
-		add_rewrite_rule( '^' . $this->slug() . '/?$', 'index.php?health_check=1', 'top' );
+		add_rewrite_rule( '^' . $this->slug() . '/?$', 'index.php?' . self::QUERY_VAR . '=1', 'top' );
 	}
 
 	public function register_rest() {
 		register_rest_route(
-			'health/v1',
+			self::REST_NAMESPACE,
 			'/check',
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
@@ -88,7 +94,7 @@ class ProjectMakers_Health_Endpoint_Endpoint {
 	 */
 	public function token_ok( $provided = null ) {
 		$configured = ProjectMakers_Health_Endpoint_Settings::token();
-		$configured = (string) apply_filters( 'health_endpoint_token', $configured );
+		$configured = (string) apply_filters( 'projectmakers_health_endpoint_token', $configured );
 
 		if ( '' === trim( $configured ) ) {
 			return false;
@@ -128,12 +134,12 @@ class ProjectMakers_Health_Endpoint_Endpoint {
 		}
 
 		/** Filter the full response payload. */
-		$payload = apply_filters( 'health_endpoint_payload', $payload, $detailed, $healthy );
+		$payload = apply_filters( 'projectmakers_health_endpoint_payload', $payload, $detailed, $healthy );
 
 		$code = $healthy ? 200 : 503;
 
 		/** Filter the HTTP status code. */
-		$code = (int) apply_filters( 'health_endpoint_status_code', $code, $healthy, $payload );
+		$code = (int) apply_filters( 'projectmakers_health_endpoint_status_code', $code, $healthy, $payload );
 
 		return array( $payload, $code );
 	}
@@ -150,7 +156,7 @@ class ProjectMakers_Health_Endpoint_Endpoint {
 		$ram  = projectmakers_health_endpoint_ram_usage();
 
 		$detail = array(
-			'plugin_version' => HEALTH_ENDPOINT_VERSION,
+			'plugin_version' => PROJECTMAKERS_HEALTH_ENDPOINT_VERSION,
 			'php_version'    => PHP_VERSION,
 			'wp_version'     => get_bloginfo( 'version' ),
 			'object_cache'   => wp_using_ext_object_cache() ? 'external' : 'internal',
@@ -172,14 +178,20 @@ class ProjectMakers_Health_Endpoint_Endpoint {
 		}
 
 		/** Filter the diagnostics block (add custom checks here). */
-		return apply_filters( 'health_endpoint_detail', $detail );
+		return apply_filters( 'projectmakers_health_endpoint_detail', $detail );
 	}
 
 	/**
 	 * Render for the pretty rule and the query-string fallback.
 	 */
 	public function render() {
-		$is_health_request = get_query_var( 'health_check' );
+		$is_health_request = (string) get_query_var( self::QUERY_VAR );
+
+		// Releases before 2.2.0 documented ?health_check=1. Keep answering it so
+		// existing monitors do not break. The plugin no longer registers it.
+		if ( '' === $is_health_request && isset( $_GET['health_check'] ) && is_scalar( $_GET['health_check'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only public endpoint.
+			$is_health_request = sanitize_key( wp_unslash( $_GET['health_check'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only public endpoint.
+		}
 
 		if ( '1' !== $is_health_request && 'true' !== $is_health_request ) {
 			return;
@@ -187,11 +199,11 @@ class ProjectMakers_Health_Endpoint_Endpoint {
 
 		// Prevent storing (cannot stop serving an already-cached page; see README).
 		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
-			define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
+			define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Core constant read by page-cache plugins.
 		}
 		nocache_headers();
 
-		$token    = ( isset( $_GET['token'] ) && is_scalar( $_GET['token'] ) ) ? sanitize_text_field( wp_unslash( $_GET['token'] ) ) : null; // phpcs:ignore WordPress.Security.NonceVerification
+		$token    = ( isset( $_GET['token'] ) && is_scalar( $_GET['token'] ) ) ? sanitize_text_field( wp_unslash( $_GET['token'] ) ) : null; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only public endpoint.
 		$detailed = $this->token_ok( $token );
 
 		list( $payload, $code ) = $this->build_payload( $detailed );
@@ -199,7 +211,7 @@ class ProjectMakers_Health_Endpoint_Endpoint {
 		status_header( $code );
 
 		$request_method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : 'GET';
-		$format         = ( isset( $_GET['format'] ) && is_scalar( $_GET['format'] ) ) ? sanitize_text_field( wp_unslash( $_GET['format'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$format         = ( isset( $_GET['format'] ) && is_scalar( $_GET['format'] ) ) ? sanitize_text_field( wp_unslash( $_GET['format'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only public endpoint.
 		$is_head        = 'HEAD' === strtoupper( $request_method );
 		$is_plain       = 'plain' === $format;
 
