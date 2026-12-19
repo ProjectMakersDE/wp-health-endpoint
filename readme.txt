@@ -1,5 +1,5 @@
 === ProjectMakers Health Endpoint ===
-Contributors: projectmakersde
+Contributors: projectmakers
 Tags: health check, uptime, monitoring, diagnostics, cron
 Requires at least: 5.3
 Tested up to: 7.2

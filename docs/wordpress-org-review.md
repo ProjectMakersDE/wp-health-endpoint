@@ -104,13 +104,8 @@ wp plugin check projectmakers-health-endpoint --include-experimental \
 
 These need the maintainer. Nothing here was sent or uploaded.
 
-1. **Contributors.** `readme.txt` lists `projectmakersde`, which is not a
-   WordPress.org profile (the profile URL returns 404). It must be the
-   username of the account that submitted the plugin.
-2. **Slug.** The slug comes from the `Plugin Name` of the first upload. If it
-   was "Health Endpoint", the reserved slug is not
-   `projectmakers-health-endpoint` and the text domain would not match. The
-   submission page (logged in) shows the reserved slug.
+1. **Contributors.** Erledigt 19.12.2026: `projectmakers` (Profil seit 2018, Konto von Daniel).
+2. **Slug.** Erledigt 19.12.2026: Die Einreichungsseite zeigt keine offene Einreichung. 2.2.0 wird neu eingereicht, der Slug entsteht aus `ProjectMakers Health Endpoint`.
 3. **Upload and reply.** Upload the 2.2.0 ZIP on the submission page, then
    reply to the last review email with the draft in
    [wordpress-org-reply-draft.md](wordpress-org-reply-draft.md).
