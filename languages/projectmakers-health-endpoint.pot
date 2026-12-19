@@ -1,73 +1,97 @@
-# ProjectMakers Health Endpoint translation template.
 # Copyright (C) 2026 ProjectMakers
-# This file is distributed under the same license as the ProjectMakers Health Endpoint package.
-# Translators:
-#
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ProjectMakers Health Endpoint 2.1.6\n"
-"Report-Msgid-Bugs-To: https://github.com/ProjectMakersDE/wp-health-endpoint/"
-"issues\n"
-"POT-Creation-Date: 2026-06-07 16:23+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-19T02:40:19+00:00\n"
+"Project-Id-Version: ProjectMakers Health Endpoint 2.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/ProjectMakersDE/wp-health-endpoint/issues\n"
+"X-Domain: projectmakers-health-endpoint\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: health-endpoint.php:3
+#: includes/class-settings.php:189
+#: includes/class-settings.php:291
+msgid "ProjectMakers Health Endpoint"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: health-endpoint.php:4
+msgid "https://github.com/ProjectMakersDE/wp-health-endpoint"
+msgstr ""
+
+#. Description of the plugin
+#: health-endpoint.php:5
+msgid "Lightweight public health/uptime endpoint plus internal server monitoring (DB, disk, CPU, RAM) with email alerts and token-protected diagnostics."
+msgstr ""
+
+#. Author of the plugin
+#: health-endpoint.php:7
+msgid "ProjectMakers"
+msgstr ""
+
+#. Author URI of the plugin
+#: health-endpoint.php:8
+msgid "https://projectmakers.de"
+msgstr ""
 
 #. translators: %s: interval label, e.g. "5 minutes"
-#: includes/class-monitor.php:52
+#: includes/class-monitor.php:50
 #, php-format
 msgid "Every %s (Health Endpoint)"
 msgstr ""
 
-#: includes/class-monitor.php:199
+#: includes/class-monitor.php:197
 msgid "Database is not reachable."
 msgstr ""
 
 #. translators: 1: used %, 2: threshold %, 3: free MB
-#: includes/class-monitor.php:205
+#: includes/class-monitor.php:203
 #, php-format
 msgid "Disk usage %1$s%% reached the %2$d%% limit (%3$s MB free)."
 msgstr ""
 
 #. translators: 1: current %, 2: threshold %, 3: minutes
-#: includes/class-monitor.php:215
+#: includes/class-monitor.php:213
 #, php-format
 msgid "CPU load %1$s%% per core has stayed above %2$d%% for ~%3$d min."
 msgstr ""
 
 #. translators: 1: current %, 2: threshold %, 3: minutes
-#: includes/class-monitor.php:225
+#: includes/class-monitor.php:223
 #, php-format
 msgid "RAM usage %1$s%% has stayed above %2$d%% for ~%3$d min."
 msgstr ""
 
-#: includes/class-monitor.php:418
+#: includes/class-monitor.php:416
+#: includes/class-settings.php:329
 msgid "Database"
 msgstr ""
 
-#: includes/class-monitor.php:419
+#: includes/class-monitor.php:417
 msgid "Disk space"
 msgstr ""
 
-#: includes/class-monitor.php:420
+#: includes/class-monitor.php:418
 msgid "CPU load"
 msgstr ""
 
-#: includes/class-monitor.php:421
+#: includes/class-monitor.php:419
 msgid "Memory (RAM)"
 msgstr ""
 
-#: includes/class-monitor.php:475
+#: includes/class-monitor.php:473
 msgid "unknown"
 msgstr ""
 
 #. translators: %d: number of seconds
-#: includes/class-settings.php:76
+#: includes/class-settings.php:74
 #, php-format
 msgid "%d second"
 msgid_plural "%d seconds"
@@ -75,260 +99,268 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of minutes
-#: includes/class-settings.php:84
+#: includes/class-settings.php:82
 #, php-format
 msgid "%d minute"
 msgid_plural "%d minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-settings.php:167
+#: includes/class-settings.php:175
 msgid "Settings saved."
 msgstr ""
 
-#: includes/class-settings.php:181 includes/class-settings.php:281
-msgid "ProjectMakers Health Endpoint"
-msgstr ""
-
-#: includes/class-settings.php:182
+#: includes/class-settings.php:190
 msgid "Health"
 msgstr ""
 
-#: includes/class-settings.php:193
+#: includes/class-settings.php:201
 msgid "Settings"
 msgstr ""
 
-#: includes/class-settings.php:212 includes/class-settings.php:225
-#: includes/class-settings.php:237
+#: includes/class-settings.php:220
+#: includes/class-settings.php:233
+#: includes/class-settings.php:245
 msgid "Insufficient permissions."
 msgstr ""
 
+#: includes/class-settings.php:280
+msgid "Pretty"
+msgstr ""
+
+#: includes/class-settings.php:281
+msgid "Query fallback"
+msgstr ""
+
+#: includes/class-settings.php:282
+msgid "Plain (OK/ERROR)"
+msgstr ""
+
 #: includes/class-settings.php:283
+msgid "REST"
+msgstr ""
+
+#: includes/class-settings.php:293
 msgid "Uptime endpoint & server monitoring"
 msgstr ""
 
 #. translators: %s: admin email address
-#: includes/class-settings.php:298
+#: includes/class-settings.php:308
 #, php-format
-msgid ""
-"No alert email is set; alerts fall back to the site admin address (%s). Set "
-"a dedicated address below."
+msgid "No alert email is set; alerts fall back to the site admin address (%s). Set a dedicated address below."
 msgstr ""
 
-#: includes/class-settings.php:309
+#: includes/class-settings.php:319
 msgid "What this plugin does"
 msgstr ""
 
-#: includes/class-settings.php:311
-msgid ""
-"Exposes a tiny public health endpoint for uptime monitors (Uptime Kuma & "
-"co.) that only confirms WordPress and the database respond; no sensitive "
-"data is ever revealed. Optionally it monitors the server internally "
-"(database, disk, CPU, RAM) and emails you when something breaches your "
-"thresholds."
+#: includes/class-settings.php:321
+msgid "Exposes a tiny public health endpoint for uptime monitors (Uptime Kuma & co.) that only confirms WordPress and the database respond; no sensitive data is ever revealed. Optionally it monitors the server internally (database, disk, CPU, RAM) and emails you when something breaches your thresholds."
 msgstr ""
 
-#: includes/class-settings.php:316
+#: includes/class-settings.php:326
 msgid "Live status"
 msgstr ""
 
-#: includes/class-settings.php:319
+#: includes/class-settings.php:329
 msgid "connected"
 msgstr ""
 
-#: includes/class-settings.php:319
+#: includes/class-settings.php:329
 msgid "down"
 msgstr ""
 
+#: includes/class-settings.php:330
+msgid "Disk used"
+msgstr ""
+
+#: includes/class-settings.php:331
+msgid "CPU (load/core)"
+msgstr ""
+
+#: includes/class-settings.php:332
+msgid "RAM used"
+msgstr ""
+
 #. translators: %s: human time diff
-#: includes/class-settings.php:329
+#: includes/class-settings.php:339
 #, php-format
 msgid "Last internal check: %s ago"
 msgstr ""
 
 #. translators: %s: formatted duration
-#: includes/class-settings.php:334
+#: includes/class-settings.php:344
 #, php-format
 msgid "Last check duration: %s"
 msgstr ""
 
-#: includes/class-settings.php:339
+#: includes/class-settings.php:349
 msgid "Internal monitoring has not run yet."
 msgstr ""
 
-#: includes/class-settings.php:346
+#: includes/class-settings.php:356
 msgid "Run check now"
 msgstr ""
 
-#: includes/class-settings.php:351
+#: includes/class-settings.php:361
 msgid "Endpoints"
 msgstr ""
 
-#: includes/class-settings.php:361
-msgid ""
-"Healthy: HTTP 200 {\"status\":\"ok\"}. DB down: HTTP 503. Append a valid "
-"token for diagnostics:"
+#: includes/class-settings.php:371
+msgid "Healthy: HTTP 200 {\"status\":\"ok\"}. DB down: HTTP 503. Append a valid token for diagnostics:"
 msgstr ""
 
-#: includes/class-settings.php:362
+#: includes/class-settings.php:372
 msgid "or header"
 msgstr ""
 
-#: includes/class-settings.php:363
+#: includes/class-settings.php:373
 msgid "Diagnostics token is configured."
 msgstr ""
 
-#: includes/class-settings.php:363
+#: includes/class-settings.php:373
 msgid "No token configured; diagnostics mode is off."
 msgstr ""
 
-#: includes/class-settings.php:368
+#: includes/class-settings.php:378
 msgid "Monitoring & alerts"
 msgstr ""
 
-#: includes/class-settings.php:373
+#: includes/class-settings.php:383
 msgid "Internal monitoring"
 msgstr ""
 
-#: includes/class-settings.php:377
+#: includes/class-settings.php:387
 msgid "Check the server at the configured interval and alert on breaches"
 msgstr ""
 
-#: includes/class-settings.php:379
-msgid ""
-"Runs via WP-Cron. For reliable checks on low-traffic sites, set up a real "
-"server cron (see README)."
+#: includes/class-settings.php:389
+msgid "Runs via WP-Cron. For reliable checks on low-traffic sites, set up a real server cron (see README)."
 msgstr ""
 
-#: includes/class-settings.php:383
+#: includes/class-settings.php:393
 msgid "Check interval"
 msgstr ""
 
-#: includes/class-settings.php:392
+#: includes/class-settings.php:402
 msgid "How often the internal database, disk, CPU, and RAM checks should run."
 msgstr ""
 
-#: includes/class-settings.php:396
+#: includes/class-settings.php:406
 msgid "Alert email(s)"
 msgstr ""
 
-#: includes/class-settings.php:399
+#: includes/class-settings.php:409
 msgid "Comma-separated. Alerts are sent here when a check fails."
 msgstr ""
 
-#: includes/class-settings.php:403
+#: includes/class-settings.php:413
 msgid "Disk threshold"
 msgstr ""
 
-#: includes/class-settings.php:406
+#: includes/class-settings.php:416
 msgid "used -> alert"
 msgstr ""
 
-#: includes/class-settings.php:410
+#: includes/class-settings.php:420
 msgid "CPU threshold"
 msgstr ""
 
-#: includes/class-settings.php:413
+#: includes/class-settings.php:423
 msgid "load-per-core, sustained for"
 msgstr ""
 
-#: includes/class-settings.php:415 includes/class-settings.php:424
+#: includes/class-settings.php:425
+#: includes/class-settings.php:434
 msgid "minute(s)"
 msgstr ""
 
-#: includes/class-settings.php:419
+#: includes/class-settings.php:429
 msgid "RAM threshold"
 msgstr ""
 
-#: includes/class-settings.php:422
+#: includes/class-settings.php:432
 msgid "used, sustained for"
 msgstr ""
 
-#: includes/class-settings.php:428
+#: includes/class-settings.php:438
 msgid "Repeat-alert cooldown"
 msgstr ""
 
-#: includes/class-settings.php:431
+#: includes/class-settings.php:441
 msgid "minute(s) between repeated alerts for the same issue"
 msgstr ""
 
-#: includes/class-settings.php:432
-msgid ""
-"Set to 0 to send a single alert per incident (no reminders until it "
-"recovers)."
-msgstr ""
-
-#: includes/class-settings.php:436
-msgid "Also send a recovery email when an issue clears"
-msgstr ""
-
 #: includes/class-settings.php:442
-msgid "Diagnostics token"
-msgstr ""
-
-#: includes/class-settings.php:445
-msgid "Defined in wp-config.php (HEALTH_ENDPOINT_TOKEN)"
+msgid "Set to 0 to send a single alert per incident (no reminders until it recovers)."
 msgstr ""
 
 #: includes/class-settings.php:446
+msgid "Also send a recovery email when an issue clears"
+msgstr ""
+
+#: includes/class-settings.php:452
+msgid "Diagnostics token"
+msgstr ""
+
+#: includes/class-settings.php:455
+msgid "Defined in wp-config.php (PROJECTMAKERS_HEALTH_ENDPOINT_TOKEN)"
+msgstr ""
+
+#: includes/class-settings.php:456
 msgid "The wp-config.php constant takes precedence over this field."
 msgstr ""
 
-#: includes/class-settings.php:449
-msgid ""
-"Unlocks the diagnostics payload. Leave empty to keep diagnostics off. For "
-"best security define HEALTH_ENDPOINT_TOKEN in wp-config.php instead."
+#: includes/class-settings.php:459
+msgid "Unlocks the diagnostics payload. Leave empty to keep diagnostics off. For best security define PROJECTMAKERS_HEALTH_ENDPOINT_TOKEN in wp-config.php instead."
 msgstr ""
 
-#: includes/class-settings.php:451
+#: includes/class-settings.php:461
 msgid "Generate token"
 msgstr ""
 
-#: includes/class-settings.php:470
+#: includes/class-settings.php:480
 msgid "Send test email"
 msgstr ""
 
-#: includes/class-settings.php:478
+#: includes/class-settings.php:488
 msgid "Made with"
 msgstr ""
 
-#: includes/class-settings.php:479
+#: includes/class-settings.php:489
 msgid "love"
 msgstr ""
 
-#: includes/class-settings.php:480
+#: includes/class-settings.php:490
 msgid "by"
 msgstr ""
 
-#: includes/class-settings.php:494
+#: includes/class-settings.php:504
 msgid "Test email sent."
 msgstr ""
 
-#: includes/class-settings.php:495
-msgid ""
-"Test email could not be sent. Check the alert address and your mailer (e.g. "
-"WP Mail SMTP)."
+#: includes/class-settings.php:505
+msgid "Test email could not be sent. Check the alert address and your mailer (e.g. WP Mail SMTP)."
 msgstr ""
 
-#: includes/class-settings.php:496
+#: includes/class-settings.php:506
 msgid "Internal check executed."
 msgstr ""
 
-#: includes/class-settings.php:497
+#: includes/class-settings.php:507
 msgid "Diagnostics token generated."
 msgstr ""
 
-#: includes/class-settings.php:498
-msgid ""
-"Diagnostics token is defined in wp-config.php and cannot be generated here."
+#: includes/class-settings.php:508
+msgid "Diagnostics token is defined in wp-config.php and cannot be generated here."
 msgstr ""
 
-#: includes/class-settings.php:521
+#: includes/class-settings.php:531
 msgid "n/a on this host"
 msgstr ""
 
 #. translators: %d: duration in milliseconds
-#: includes/class-settings.php:566
+#: includes/class-settings.php:576
 #, php-format
 msgid "%d ms"
 msgid_plural "%d ms"
@@ -336,7 +368,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %.2f: duration in seconds
-#: includes/class-settings.php:573
+#: includes/class-settings.php:583
 #, php-format
 msgid "%.2f s"
 msgstr ""

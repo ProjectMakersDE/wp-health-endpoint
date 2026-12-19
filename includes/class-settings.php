@@ -2,7 +2,7 @@
 /**
  * Settings store + admin page (status, endpoints, monitoring config).
  *
- * @package HealthEndpoint
+ * @package ProjectMakersHealthEndpoint
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -11,8 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class ProjectMakers_Health_Endpoint_Settings {
 
-	const OPTION     = 'health_endpoint_settings';
-	const GROUP      = 'health_endpoint_group';
+	const OPTION     = 'projectmakers_health_endpoint_settings';
+	const GROUP      = 'projectmakers_health_endpoint_group';
 	const PAGE       = 'projectmakers-health-endpoint';
 	const CAPABILITY = 'manage_options';
 
@@ -30,10 +30,10 @@ class ProjectMakers_Health_Endpoint_Settings {
 		add_action( 'admin_menu', array( $this, 'add_menu' ) );
 		add_action( 'admin_init', array( $this, 'register' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
-		add_action( 'admin_post_health_endpoint_test_email', array( $this, 'handle_test_email' ) );
-		add_action( 'admin_post_health_endpoint_run_now', array( $this, 'handle_run_now' ) );
-		add_action( 'admin_post_health_endpoint_generate_token', array( $this, 'handle_generate_token' ) );
-		add_filter( 'plugin_action_links_' . HEALTH_ENDPOINT_BASENAME, array( $this, 'action_links' ) );
+		add_action( 'admin_post_projectmakers_health_endpoint_test_email', array( $this, 'handle_test_email' ) );
+		add_action( 'admin_post_projectmakers_health_endpoint_run_now', array( $this, 'handle_run_now' ) );
+		add_action( 'admin_post_projectmakers_health_endpoint_generate_token', array( $this, 'handle_generate_token' ) );
+		add_filter( 'plugin_action_links_' . PROJECTMAKERS_HEALTH_ENDPOINT_BASENAME, array( $this, 'action_links' ) );
 	}
 
 	/**
@@ -104,11 +104,21 @@ class ProjectMakers_Health_Endpoint_Settings {
 	 * @return string
 	 */
 	public static function token() {
-		if ( defined( 'HEALTH_ENDPOINT_TOKEN' ) && '' !== trim( (string) HEALTH_ENDPOINT_TOKEN ) ) {
-			return (string) HEALTH_ENDPOINT_TOKEN;
+		$constant = projectmakers_health_endpoint_config( 'TOKEN' );
+		if ( null !== $constant ) {
+			return $constant;
 		}
 		$s = self::get();
 		return (string) $s['token'];
+	}
+
+	/**
+	 * Whether the token is fixed by a wp-config.php constant.
+	 *
+	 * @return bool
+	 */
+	public static function token_locked() {
+		return null !== projectmakers_health_endpoint_config( 'TOKEN' );
 	}
 
 	public function register() {
@@ -198,10 +208,10 @@ class ProjectMakers_Health_Endpoint_Settings {
 			return;
 		}
 		wp_enqueue_style(
-			'health-endpoint-admin',
-			HEALTH_ENDPOINT_URL . 'assets/admin.css',
+			'projectmakers-health-endpoint-admin',
+			PROJECTMAKERS_HEALTH_ENDPOINT_URL . 'assets/admin.css',
 			array(),
-			HEALTH_ENDPOINT_VERSION
+			PROJECTMAKERS_HEALTH_ENDPOINT_VERSION
 		);
 	}
 
@@ -209,7 +219,7 @@ class ProjectMakers_Health_Endpoint_Settings {
 		if ( ! current_user_can( self::CAPABILITY ) ) {
 			wp_die( esc_html__( 'Insufficient permissions.', 'projectmakers-health-endpoint' ) );
 		}
-		check_admin_referer( 'health_endpoint_test_email' );
+		check_admin_referer( 'projectmakers_health_endpoint_test_email' );
 
 		$sent   = ProjectMakers_Health_Endpoint_Monitor::instance()->send_test_email();
 		$status = $sent ? 'testmail_ok' : 'testmail_fail';
@@ -222,7 +232,7 @@ class ProjectMakers_Health_Endpoint_Settings {
 		if ( ! current_user_can( self::CAPABILITY ) ) {
 			wp_die( esc_html__( 'Insufficient permissions.', 'projectmakers-health-endpoint' ) );
 		}
-		check_admin_referer( 'health_endpoint_run_now' );
+		check_admin_referer( 'projectmakers_health_endpoint_run_now' );
 
 		ProjectMakers_Health_Endpoint_Monitor::instance()->run_checks( true );
 
@@ -234,9 +244,9 @@ class ProjectMakers_Health_Endpoint_Settings {
 		if ( ! current_user_can( self::CAPABILITY ) ) {
 			wp_die( esc_html__( 'Insufficient permissions.', 'projectmakers-health-endpoint' ) );
 		}
-		check_admin_referer( 'health_endpoint_generate_token' );
+		check_admin_referer( 'projectmakers_health_endpoint_generate_token' );
 
-		if ( defined( 'HEALTH_ENDPOINT_TOKEN' ) && '' !== trim( (string) HEALTH_ENDPOINT_TOKEN ) ) {
+		if ( self::token_locked() ) {
 			wp_safe_redirect( add_query_arg( 'he_notice', 'token_locked', admin_url( 'admin.php?page=' . self::PAGE ) ) );
 			exit;
 		}
@@ -262,13 +272,15 @@ class ProjectMakers_Health_Endpoint_Settings {
 		$last_run         = (int) ProjectMakers_Health_Endpoint_Monitor::instance()->last_run();
 		$last_duration_ms = ProjectMakers_Health_Endpoint_Monitor::instance()->last_duration_ms();
 		$token_set  = '' !== self::token();
-		$token_lock = defined( 'HEALTH_ENDPOINT_TOKEN' ) && '' !== trim( (string) HEALTH_ENDPOINT_TOKEN );
+		$token_lock = self::token_locked();
 
+		$endpoint  = ProjectMakers_Health_Endpoint_Endpoint::instance();
+		$query_url = add_query_arg( ProjectMakers_Health_Endpoint_Endpoint::QUERY_VAR, '1', home_url( '/' ) );
 		$endpoints = array(
-			'Pretty'        => home_url( '/health' ),
-			'Query-Fallback' => home_url( '/?health_check=1' ),
-			'Plain (OK/ERROR)' => home_url( '/?health_check=1&format=plain' ),
-			'REST'          => rest_url( 'health/v1/check' ),
+			__( 'Pretty', 'projectmakers-health-endpoint' )           => home_url( '/' . $endpoint->slug() ),
+			__( 'Query fallback', 'projectmakers-health-endpoint' )   => $query_url,
+			__( 'Plain (OK/ERROR)', 'projectmakers-health-endpoint' ) => add_query_arg( 'format', 'plain', $query_url ),
+			__( 'REST', 'projectmakers-health-endpoint' )             => rest_url( ProjectMakers_Health_Endpoint_Endpoint::REST_NAMESPACE . '/check' ),
 		);
 
 		?>
@@ -281,7 +293,7 @@ class ProjectMakers_Health_Endpoint_Settings {
 						<?php esc_html_e( 'Uptime endpoint & server monitoring', 'projectmakers-health-endpoint' ); ?>
 					</p>
 				</div>
-				<span class="he-version">v<?php echo esc_html( HEALTH_ENDPOINT_VERSION ); ?></span>
+				<span class="he-version">v<?php echo esc_html( PROJECTMAKERS_HEALTH_ENDPOINT_VERSION ); ?></span>
 			</div>
 
 			<?php $this->render_notice(); ?>
@@ -314,10 +326,10 @@ class ProjectMakers_Health_Endpoint_Settings {
 					<h2><?php esc_html_e( 'Live status', 'projectmakers-health-endpoint' ); ?></h2>
 					<ul class="he-status">
 						<?php
-						$this->status_row( 'Database', $snapshot['db']['ok'], $snapshot['db']['ok'] ? __( 'connected', 'projectmakers-health-endpoint' ) . ' (' . (int) $snapshot['db']['latency_ms'] . ' ms)' : __( 'down', 'projectmakers-health-endpoint' ) );
-						$this->metric_row( 'Disk used', $snapshot['disk'], 'used_pct', (int) $s['disk_threshold'] );
-						$this->metric_row( 'CPU (load/core)', $snapshot['cpu'], 'pct', (int) $s['cpu_threshold'] );
-						$this->metric_row( 'RAM used', $snapshot['ram'], 'used_pct', (int) $s['ram_threshold'] );
+						$this->status_row( __( 'Database', 'projectmakers-health-endpoint' ), $snapshot['db']['ok'], $snapshot['db']['ok'] ? __( 'connected', 'projectmakers-health-endpoint' ) . ' (' . (int) $snapshot['db']['latency_ms'] . ' ms)' : __( 'down', 'projectmakers-health-endpoint' ) );
+						$this->metric_row( __( 'Disk used', 'projectmakers-health-endpoint' ), $snapshot['disk'], 'used_pct', (int) $s['disk_threshold'] );
+						$this->metric_row( __( 'CPU (load/core)', 'projectmakers-health-endpoint' ), $snapshot['cpu'], 'pct', (int) $s['cpu_threshold'] );
+						$this->metric_row( __( 'RAM used', 'projectmakers-health-endpoint' ), $snapshot['ram'], 'used_pct', (int) $s['ram_threshold'] );
 						?>
 					</ul>
 					<p class="he-muted">
@@ -339,8 +351,8 @@ class ProjectMakers_Health_Endpoint_Settings {
 						?>
 					</p>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="he-inline">
-						<?php wp_nonce_field( 'health_endpoint_run_now' ); ?>
-						<input type="hidden" name="action" value="health_endpoint_run_now" />
+						<?php wp_nonce_field( 'projectmakers_health_endpoint_run_now' ); ?>
+						<input type="hidden" name="action" value="projectmakers_health_endpoint_run_now" />
 						<button type="submit" class="button"><?php esc_html_e( 'Run check now', 'projectmakers-health-endpoint' ); ?></button>
 					</form>
 				</div>
@@ -440,11 +452,11 @@ class ProjectMakers_Health_Endpoint_Settings {
 								<th scope="row"><label for="he-token"><?php esc_html_e( 'Diagnostics token', 'projectmakers-health-endpoint' ); ?></label></th>
 								<td>
 									<?php if ( $token_lock ) : ?>
-										<input type="text" class="regular-text" value="<?php esc_attr_e( 'Defined in wp-config.php (HEALTH_ENDPOINT_TOKEN)', 'projectmakers-health-endpoint' ); ?>" disabled />
+										<input type="text" class="regular-text" value="<?php esc_attr_e( 'Defined in wp-config.php (PROJECTMAKERS_HEALTH_ENDPOINT_TOKEN)', 'projectmakers-health-endpoint' ); ?>" disabled />
 										<p class="description"><?php esc_html_e( 'The wp-config.php constant takes precedence over this field.', 'projectmakers-health-endpoint' ); ?></p>
 									<?php else : ?>
 										<input type="password" id="he-token" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[token]" value="<?php echo esc_attr( $s['token'] ); ?>" autocomplete="off" />
-										<p class="description"><?php esc_html_e( 'Unlocks the diagnostics payload. Leave empty to keep diagnostics off. For best security define HEALTH_ENDPOINT_TOKEN in wp-config.php instead.', 'projectmakers-health-endpoint' ); ?></p>
+										<p class="description"><?php esc_html_e( 'Unlocks the diagnostics payload. Leave empty to keep diagnostics off. For best security define PROJECTMAKERS_HEALTH_ENDPOINT_TOKEN in wp-config.php instead.', 'projectmakers-health-endpoint' ); ?></p>
 										<p>
 											<button type="submit" class="button" form="he-generate-token-form"><?php esc_html_e( 'Generate token', 'projectmakers-health-endpoint' ); ?></button>
 										</p>
@@ -457,14 +469,14 @@ class ProjectMakers_Health_Endpoint_Settings {
 
 					<?php if ( ! $token_lock ) : ?>
 						<form id="he-generate-token-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="he-hidden-form">
-							<?php wp_nonce_field( 'health_endpoint_generate_token' ); ?>
-							<input type="hidden" name="action" value="health_endpoint_generate_token" />
+							<?php wp_nonce_field( 'projectmakers_health_endpoint_generate_token' ); ?>
+							<input type="hidden" name="action" value="projectmakers_health_endpoint_generate_token" />
 						</form>
 					<?php endif; ?>
 
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="he-inline">
-						<?php wp_nonce_field( 'health_endpoint_test_email' ); ?>
-						<input type="hidden" name="action" value="health_endpoint_test_email" />
+						<?php wp_nonce_field( 'projectmakers_health_endpoint_test_email' ); ?>
+						<input type="hidden" name="action" value="projectmakers_health_endpoint_test_email" />
 						<button type="submit" class="button"><?php esc_html_e( 'Send test email', 'projectmakers-health-endpoint' ); ?></button>
 					</form>
 				</div>
@@ -484,7 +496,7 @@ class ProjectMakers_Health_Endpoint_Settings {
 	}
 
 	private function render_notice() {
-		$notice = isset( $_GET['he_notice'] ) ? sanitize_key( wp_unslash( $_GET['he_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$notice = isset( $_GET['he_notice'] ) ? sanitize_key( wp_unslash( $_GET['he_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only notice after a redirect, matched against a fixed list.
 		if ( '' === $notice ) {
 			return;
 		}

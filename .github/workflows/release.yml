@@ -37,11 +37,12 @@ jobs:
             --exclude 'CLAUDE.md' \
             --exclude 'AGENTS.md' \
             --exclude 'GEMINI.md' \
+            --exclude 'docs' \
             --exclude 'build'
 
           # Force the version in the artifact to match the tag (single source of truth).
           sed -i -E "s/^( \* Version:[[:space:]]*).*/\1${VERSION}/" "build/${SLUG}/health-endpoint.php"
-          sed -i -E "s/(HEALTH_ENDPOINT_VERSION', ')[^']*/\1${VERSION}/" "build/${SLUG}/health-endpoint.php"
+          sed -i -E "s/(PROJECTMAKERS_HEALTH_ENDPOINT_VERSION', ')[^']*/\1${VERSION}/" "build/${SLUG}/health-endpoint.php"
 
           # Sanity check that the header now matches the tag.
           grep -q " \* Version:[[:space:]]*${VERSION}\$" "build/${SLUG}/health-endpoint.php"
