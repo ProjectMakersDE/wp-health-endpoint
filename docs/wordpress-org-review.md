@@ -106,6 +106,13 @@ These need the maintainer. Nothing here was sent or uploaded.
 
 1. **Contributors.** Erledigt 19.12.2026: `projectmakers` (Profil seit 2018, Konto von Daniel).
 2. **Slug.** Erledigt 19.12.2026: Die Einreichungsseite zeigt keine offene Einreichung. 2.2.0 wird neu eingereicht, der Slug entsteht aus `ProjectMakers Health Endpoint`.
-3. **Upload and reply.** Upload the 2.2.0 ZIP on the submission page, then
-   reply to the last review email with the draft in
-   [wordpress-org-reply-draft.md](wordpress-org-reply-draft.md).
+3. **Upload.** Erledigt 19.12.2026: 2.2.0 über das Konto `projectmakers`
+   neu eingereicht. Automatischer Scan „Pass“, Slug
+   `projectmakers-health-endpoint`, Status „Awaiting Review“. Eine alte
+   offene Einreichung gab es nicht, der Antwortentwurf
+   [wordpress-org-reply-draft.md](wordpress-org-reply-draft.md) wird deshalb
+   nicht gebraucht. Die Antwort des Review-Teams kommt an
+   d.maerz@projectmakers.de mit dem Betreff „[WordPress Plugin Directory]
+   Review in Progress: ProjectMakers Health Endpoint“ (Wartezeit laut Seite
+   1 bis 10 Tage, 962 Plugins in der Warteschlange).
+
