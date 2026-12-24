@@ -1,8 +1,8 @@
 <!-- Generated from workspace-wiki/meta/routers.yml by scripts/router.py. Do not edit by hand. -->
 
-# Agent Router: ProjectMakers Health Endpoint
+# Agent Router: ProjectMakers Uptime and Server Monitor
 
-Router for the ProjectMakers Health Endpoint WordPress plugin. The
+Router for the ProjectMakers Uptime and Server Monitor WordPress plugin. The
 profile lives in the vault.
 
 ## Always Read In This Order

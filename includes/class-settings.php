@@ -71,7 +71,7 @@ class ProjectMakers_Health_Endpoint_Settings {
 		if ( $seconds < 60 ) {
 			return sprintf(
 				/* translators: %d: number of seconds */
-				_n( '%d second', '%d seconds', $seconds, 'projectmakers-health-endpoint' ),
+				_n( '%d second', '%d seconds', $seconds, 'projectmakers-uptime-server-monitor' ),
 				$seconds
 			);
 		}
@@ -79,7 +79,7 @@ class ProjectMakers_Health_Endpoint_Settings {
 		$minutes = (int) round( $seconds / 60 );
 		return sprintf(
 			/* translators: %d: number of minutes */
-			_n( '%d minute', '%d minutes', $minutes, 'projectmakers-health-endpoint' ),
+			_n( '%d minute', '%d minutes', $minutes, 'projectmakers-uptime-server-monitor' ),
 			$minutes
 		);
 	}
@@ -172,7 +172,7 @@ class ProjectMakers_Health_Endpoint_Settings {
 			ProjectMakers_Health_Endpoint_Monitor::unschedule();
 		}
 
-		add_settings_error( self::OPTION, 'saved', __( 'Settings saved.', 'projectmakers-health-endpoint' ), 'updated' );
+		add_settings_error( self::OPTION, 'saved', __( 'Settings saved.', 'projectmakers-uptime-server-monitor' ), 'updated' );
 
 		return $out;
 	}
@@ -186,8 +186,8 @@ class ProjectMakers_Health_Endpoint_Settings {
 
 	public function add_menu() {
 		add_menu_page(
-			__( 'ProjectMakers Health Endpoint', 'projectmakers-health-endpoint' ),
-			__( 'Health', 'projectmakers-health-endpoint' ),
+			__( 'ProjectMakers Uptime and Server Monitor', 'projectmakers-uptime-server-monitor' ),
+			__( 'Health', 'projectmakers-uptime-server-monitor' ),
 			self::CAPABILITY,
 			self::PAGE,
 			array( $this, 'render_page' ),
@@ -198,7 +198,7 @@ class ProjectMakers_Health_Endpoint_Settings {
 
 	public function action_links( $links ) {
 		$url       = admin_url( 'admin.php?page=' . self::PAGE );
-		$settings  = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'projectmakers-health-endpoint' ) . '</a>';
+		$settings  = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'projectmakers-uptime-server-monitor' ) . '</a>';
 		array_unshift( $links, $settings );
 		return $links;
 	}
@@ -217,7 +217,7 @@ class ProjectMakers_Health_Endpoint_Settings {
 
 	public function handle_test_email() {
 		if ( ! current_user_can( self::CAPABILITY ) ) {
-			wp_die( esc_html__( 'Insufficient permissions.', 'projectmakers-health-endpoint' ) );
+			wp_die( esc_html__( 'Insufficient permissions.', 'projectmakers-uptime-server-monitor' ) );
 		}
 		check_admin_referer( 'projectmakers_health_endpoint_test_email' );
 
@@ -230,7 +230,7 @@ class ProjectMakers_Health_Endpoint_Settings {
 
 	public function handle_run_now() {
 		if ( ! current_user_can( self::CAPABILITY ) ) {
-			wp_die( esc_html__( 'Insufficient permissions.', 'projectmakers-health-endpoint' ) );
+			wp_die( esc_html__( 'Insufficient permissions.', 'projectmakers-uptime-server-monitor' ) );
 		}
 		check_admin_referer( 'projectmakers_health_endpoint_run_now' );
 
@@ -242,7 +242,7 @@ class ProjectMakers_Health_Endpoint_Settings {
 
 	public function handle_generate_token() {
 		if ( ! current_user_can( self::CAPABILITY ) ) {
-			wp_die( esc_html__( 'Insufficient permissions.', 'projectmakers-health-endpoint' ) );
+			wp_die( esc_html__( 'Insufficient permissions.', 'projectmakers-uptime-server-monitor' ) );
 		}
 		check_admin_referer( 'projectmakers_health_endpoint_generate_token' );
 
@@ -277,10 +277,10 @@ class ProjectMakers_Health_Endpoint_Settings {
 		$endpoint  = ProjectMakers_Health_Endpoint_Endpoint::instance();
 		$query_url = add_query_arg( ProjectMakers_Health_Endpoint_Endpoint::QUERY_VAR, '1', home_url( '/' ) );
 		$endpoints = array(
-			__( 'Pretty', 'projectmakers-health-endpoint' )           => home_url( '/' . $endpoint->slug() ),
-			__( 'Query fallback', 'projectmakers-health-endpoint' )   => $query_url,
-			__( 'Plain (OK/ERROR)', 'projectmakers-health-endpoint' ) => add_query_arg( 'format', 'plain', $query_url ),
-			__( 'REST', 'projectmakers-health-endpoint' )             => rest_url( ProjectMakers_Health_Endpoint_Endpoint::REST_NAMESPACE . '/check' ),
+			__( 'Pretty', 'projectmakers-uptime-server-monitor' )           => home_url( '/' . $endpoint->slug() ),
+			__( 'Query fallback', 'projectmakers-uptime-server-monitor' )   => $query_url,
+			__( 'Plain (OK/ERROR)', 'projectmakers-uptime-server-monitor' ) => add_query_arg( 'format', 'plain', $query_url ),
+			__( 'REST', 'projectmakers-uptime-server-monitor' )             => rest_url( ProjectMakers_Health_Endpoint_Endpoint::REST_NAMESPACE . '/check' ),
 		);
 
 		?>
@@ -288,9 +288,9 @@ class ProjectMakers_Health_Endpoint_Settings {
 			<div class="he-header">
 				<span class="dashicons dashicons-heart"></span>
 				<div>
-					<h1><?php esc_html_e( 'ProjectMakers Health Endpoint', 'projectmakers-health-endpoint' ); ?></h1>
+					<h1><?php esc_html_e( 'ProjectMakers Uptime and Server Monitor', 'projectmakers-uptime-server-monitor' ); ?></h1>
 					<p class="he-sub">
-						<?php esc_html_e( 'Uptime endpoint & server monitoring', 'projectmakers-health-endpoint' ); ?>
+						<?php esc_html_e( 'Uptime endpoint & server monitoring', 'projectmakers-uptime-server-monitor' ); ?>
 					</p>
 				</div>
 				<span class="he-version">v<?php echo esc_html( PROJECTMAKERS_HEALTH_ENDPOINT_VERSION ); ?></span>
@@ -305,7 +305,7 @@ class ProjectMakers_Health_Endpoint_Settings {
 						<?php
 						printf(
 							/* translators: %s: admin email address */
-							esc_html__( 'No alert email is set; alerts fall back to the site admin address (%s). Set a dedicated address below.', 'projectmakers-health-endpoint' ),
+							esc_html__( 'No alert email is set; alerts fall back to the site admin address (%s). Set a dedicated address below.', 'projectmakers-uptime-server-monitor' ),
 							esc_html( get_option( 'admin_email' ) )
 						);
 						?>
@@ -316,49 +316,49 @@ class ProjectMakers_Health_Endpoint_Settings {
 			<div class="he-grid">
 
 				<div class="he-card">
-					<h2><?php esc_html_e( 'What this plugin does', 'projectmakers-health-endpoint' ); ?></h2>
+					<h2><?php esc_html_e( 'What this plugin does', 'projectmakers-uptime-server-monitor' ); ?></h2>
 					<p>
-						<?php esc_html_e( 'Exposes a tiny public health endpoint for uptime monitors (Uptime Kuma & co.) that only confirms WordPress and the database respond; no sensitive data is ever revealed. Optionally it monitors the server internally (database, disk, CPU, RAM) and emails you when something breaches your thresholds.', 'projectmakers-health-endpoint' ); ?>
+						<?php esc_html_e( 'Exposes a tiny public health endpoint for uptime monitors (Uptime Kuma & co.) that only confirms WordPress and the database respond; no sensitive data is ever revealed. Optionally it monitors the server internally (database, disk, CPU, RAM) and emails you when something breaches your thresholds.', 'projectmakers-uptime-server-monitor' ); ?>
 					</p>
 				</div>
 
 				<div class="he-card">
-					<h2><?php esc_html_e( 'Live status', 'projectmakers-health-endpoint' ); ?></h2>
+					<h2><?php esc_html_e( 'Live status', 'projectmakers-uptime-server-monitor' ); ?></h2>
 					<ul class="he-status">
 						<?php
-						$this->status_row( __( 'Database', 'projectmakers-health-endpoint' ), $snapshot['db']['ok'], $snapshot['db']['ok'] ? __( 'connected', 'projectmakers-health-endpoint' ) . ' (' . (int) $snapshot['db']['latency_ms'] . ' ms)' : __( 'down', 'projectmakers-health-endpoint' ) );
-						$this->metric_row( __( 'Disk used', 'projectmakers-health-endpoint' ), $snapshot['disk'], 'used_pct', (int) $s['disk_threshold'] );
-						$this->metric_row( __( 'CPU (load/core)', 'projectmakers-health-endpoint' ), $snapshot['cpu'], 'pct', (int) $s['cpu_threshold'] );
-						$this->metric_row( __( 'RAM used', 'projectmakers-health-endpoint' ), $snapshot['ram'], 'used_pct', (int) $s['ram_threshold'] );
+						$this->status_row( __( 'Database', 'projectmakers-uptime-server-monitor' ), $snapshot['db']['ok'], $snapshot['db']['ok'] ? __( 'connected', 'projectmakers-uptime-server-monitor' ) . ' (' . (int) $snapshot['db']['latency_ms'] . ' ms)' : __( 'down', 'projectmakers-uptime-server-monitor' ) );
+						$this->metric_row( __( 'Disk used', 'projectmakers-uptime-server-monitor' ), $snapshot['disk'], 'used_pct', (int) $s['disk_threshold'] );
+						$this->metric_row( __( 'CPU (load/core)', 'projectmakers-uptime-server-monitor' ), $snapshot['cpu'], 'pct', (int) $s['cpu_threshold'] );
+						$this->metric_row( __( 'RAM used', 'projectmakers-uptime-server-monitor' ), $snapshot['ram'], 'used_pct', (int) $s['ram_threshold'] );
 						?>
 					</ul>
 					<p class="he-muted">
 						<?php
 						if ( $last_run ) {
 							/* translators: %s: human time diff */
-							printf( esc_html__( 'Last internal check: %s ago', 'projectmakers-health-endpoint' ), esc_html( human_time_diff( $last_run ) ) );
+							printf( esc_html__( 'Last internal check: %s ago', 'projectmakers-uptime-server-monitor' ), esc_html( human_time_diff( $last_run ) ) );
 							if ( null !== $last_duration_ms ) {
 								echo '<br />';
 								printf(
 									/* translators: %s: formatted duration */
-									esc_html__( 'Last check duration: %s', 'projectmakers-health-endpoint' ),
+									esc_html__( 'Last check duration: %s', 'projectmakers-uptime-server-monitor' ),
 									esc_html( $this->format_duration( $last_duration_ms ) )
 								);
 							}
 						} else {
-							esc_html_e( 'Internal monitoring has not run yet.', 'projectmakers-health-endpoint' );
+							esc_html_e( 'Internal monitoring has not run yet.', 'projectmakers-uptime-server-monitor' );
 						}
 						?>
 					</p>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="he-inline">
 						<?php wp_nonce_field( 'projectmakers_health_endpoint_run_now' ); ?>
 						<input type="hidden" name="action" value="projectmakers_health_endpoint_run_now" />
-						<button type="submit" class="button"><?php esc_html_e( 'Run check now', 'projectmakers-health-endpoint' ); ?></button>
+						<button type="submit" class="button"><?php esc_html_e( 'Run check now', 'projectmakers-uptime-server-monitor' ); ?></button>
 					</form>
 				</div>
 
 				<div class="he-card he-card-wide">
-					<h2><?php esc_html_e( 'Endpoints', 'projectmakers-health-endpoint' ); ?></h2>
+					<h2><?php esc_html_e( 'Endpoints', 'projectmakers-uptime-server-monitor' ); ?></h2>
 					<table class="he-endpoints">
 						<?php foreach ( $endpoints as $label => $url ) : ?>
 							<tr>
@@ -368,29 +368,29 @@ class ProjectMakers_Health_Endpoint_Settings {
 						<?php endforeach; ?>
 					</table>
 					<p class="he-muted">
-						<?php esc_html_e( 'Healthy: HTTP 200 {"status":"ok"}. DB down: HTTP 503. Append a valid token for diagnostics:', 'projectmakers-health-endpoint' ); ?>
-						<code>?token=...</code> <?php esc_html_e( 'or header', 'projectmakers-health-endpoint' ); ?> <code>X-Health-Token: ...</code>.
-						<?php echo $token_set ? esc_html__( 'Diagnostics token is configured.', 'projectmakers-health-endpoint' ) : esc_html__( 'No token configured; diagnostics mode is off.', 'projectmakers-health-endpoint' ); ?>
+						<?php esc_html_e( 'Healthy: HTTP 200 {"status":"ok"}. DB down: HTTP 503. Append a valid token for diagnostics:', 'projectmakers-uptime-server-monitor' ); ?>
+						<code>?token=...</code> <?php esc_html_e( 'or header', 'projectmakers-uptime-server-monitor' ); ?> <code>X-Health-Token: ...</code>.
+						<?php echo $token_set ? esc_html__( 'Diagnostics token is configured.', 'projectmakers-uptime-server-monitor' ) : esc_html__( 'No token configured; diagnostics mode is off.', 'projectmakers-uptime-server-monitor' ); ?>
 					</p>
 				</div>
 
 				<div class="he-card he-card-wide">
-					<h2><?php esc_html_e( 'Monitoring & alerts', 'projectmakers-health-endpoint' ); ?></h2>
+					<h2><?php esc_html_e( 'Monitoring & alerts', 'projectmakers-uptime-server-monitor' ); ?></h2>
 					<form method="post" action="options.php">
 						<?php settings_fields( self::GROUP ); ?>
 						<table class="form-table" role="presentation">
 							<tr>
-								<th scope="row"><?php esc_html_e( 'Internal monitoring', 'projectmakers-health-endpoint' ); ?></th>
+								<th scope="row"><?php esc_html_e( 'Internal monitoring', 'projectmakers-uptime-server-monitor' ); ?></th>
 								<td>
 									<label>
 										<input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[monitoring_enabled]" value="1" <?php checked( $s['monitoring_enabled'], 1 ); ?> />
-										<?php esc_html_e( 'Check the server at the configured interval and alert on breaches', 'projectmakers-health-endpoint' ); ?>
+										<?php esc_html_e( 'Check the server at the configured interval and alert on breaches', 'projectmakers-uptime-server-monitor' ); ?>
 									</label>
-									<p class="description"><?php esc_html_e( 'Runs via WP-Cron. For reliable checks on low-traffic sites, set up a real server cron (see README).', 'projectmakers-health-endpoint' ); ?></p>
+									<p class="description"><?php esc_html_e( 'Runs via WP-Cron. For reliable checks on low-traffic sites, set up a real server cron (see README).', 'projectmakers-uptime-server-monitor' ); ?></p>
 								</td>
 							</tr>
 							<tr>
-								<th scope="row"><label for="he-interval"><?php esc_html_e( 'Check interval', 'projectmakers-health-endpoint' ); ?></label></th>
+								<th scope="row"><label for="he-interval"><?php esc_html_e( 'Check interval', 'projectmakers-uptime-server-monitor' ); ?></label></th>
 								<td>
 									<select id="he-interval" name="<?php echo esc_attr( self::OPTION ); ?>[check_interval]">
 										<?php foreach ( self::check_interval_options() as $seconds ) : ?>
@@ -399,66 +399,66 @@ class ProjectMakers_Health_Endpoint_Settings {
 											</option>
 										<?php endforeach; ?>
 									</select>
-									<p class="description"><?php esc_html_e( 'How often the internal database, disk, CPU, and RAM checks should run.', 'projectmakers-health-endpoint' ); ?></p>
+									<p class="description"><?php esc_html_e( 'How often the internal database, disk, CPU, and RAM checks should run.', 'projectmakers-uptime-server-monitor' ); ?></p>
 								</td>
 							</tr>
 							<tr>
-								<th scope="row"><label for="he-email"><?php esc_html_e( 'Alert email(s)', 'projectmakers-health-endpoint' ); ?></label></th>
+								<th scope="row"><label for="he-email"><?php esc_html_e( 'Alert email(s)', 'projectmakers-uptime-server-monitor' ); ?></label></th>
 								<td>
 									<input type="text" id="he-email" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[alert_email]" value="<?php echo esc_attr( $s['alert_email'] ); ?>" placeholder="you@example.com, ops@example.com" />
-									<p class="description"><?php esc_html_e( 'Comma-separated. Alerts are sent here when a check fails.', 'projectmakers-health-endpoint' ); ?></p>
+									<p class="description"><?php esc_html_e( 'Comma-separated. Alerts are sent here when a check fails.', 'projectmakers-uptime-server-monitor' ); ?></p>
 								</td>
 							</tr>
 							<tr>
-								<th scope="row"><?php esc_html_e( 'Disk threshold', 'projectmakers-health-endpoint' ); ?></th>
+								<th scope="row"><?php esc_html_e( 'Disk threshold', 'projectmakers-uptime-server-monitor' ); ?></th>
 								<td>
 									<?php $this->select_pct( 'disk_threshold', (int) $s['disk_threshold'], array( 60, 70, 80, 85, 90, 95 ) ); ?>
-									<?php esc_html_e( 'used -> alert', 'projectmakers-health-endpoint' ); ?>
+									<?php esc_html_e( 'used -> alert', 'projectmakers-uptime-server-monitor' ); ?>
 								</td>
 							</tr>
 							<tr>
-								<th scope="row"><?php esc_html_e( 'CPU threshold', 'projectmakers-health-endpoint' ); ?></th>
+								<th scope="row"><?php esc_html_e( 'CPU threshold', 'projectmakers-uptime-server-monitor' ); ?></th>
 								<td>
 									<?php $this->select_pct( 'cpu_threshold', (int) $s['cpu_threshold'], array( 70, 80, 90, 100, 150, 200 ) ); ?>
-									<?php esc_html_e( 'load-per-core, sustained for', 'projectmakers-health-endpoint' ); ?>
+									<?php esc_html_e( 'load-per-core, sustained for', 'projectmakers-uptime-server-monitor' ); ?>
 									<?php $this->number( 'cpu_minutes', (int) $s['cpu_minutes'], 1, 60 ); ?>
-									<?php esc_html_e( 'minute(s)', 'projectmakers-health-endpoint' ); ?>
+									<?php esc_html_e( 'minute(s)', 'projectmakers-uptime-server-monitor' ); ?>
 								</td>
 							</tr>
 							<tr>
-								<th scope="row"><?php esc_html_e( 'RAM threshold', 'projectmakers-health-endpoint' ); ?></th>
+								<th scope="row"><?php esc_html_e( 'RAM threshold', 'projectmakers-uptime-server-monitor' ); ?></th>
 								<td>
 									<?php $this->select_pct( 'ram_threshold', (int) $s['ram_threshold'], array( 70, 80, 85, 90, 95 ) ); ?>
-									<?php esc_html_e( 'used, sustained for', 'projectmakers-health-endpoint' ); ?>
+									<?php esc_html_e( 'used, sustained for', 'projectmakers-uptime-server-monitor' ); ?>
 									<?php $this->number( 'ram_minutes', (int) $s['ram_minutes'], 1, 60 ); ?>
-									<?php esc_html_e( 'minute(s)', 'projectmakers-health-endpoint' ); ?>
+									<?php esc_html_e( 'minute(s)', 'projectmakers-uptime-server-monitor' ); ?>
 								</td>
 							</tr>
 							<tr>
-								<th scope="row"><?php esc_html_e( 'Repeat-alert cooldown', 'projectmakers-health-endpoint' ); ?></th>
+								<th scope="row"><?php esc_html_e( 'Repeat-alert cooldown', 'projectmakers-uptime-server-monitor' ); ?></th>
 								<td>
 									<?php $this->number( 'alert_cooldown', (int) $s['alert_cooldown'], 0, 1440 ); ?>
-									<?php esc_html_e( 'minute(s) between repeated alerts for the same issue', 'projectmakers-health-endpoint' ); ?>
-									<p class="description"><?php esc_html_e( 'Set to 0 to send a single alert per incident (no reminders until it recovers).', 'projectmakers-health-endpoint' ); ?></p>
+									<?php esc_html_e( 'minute(s) between repeated alerts for the same issue', 'projectmakers-uptime-server-monitor' ); ?>
+									<p class="description"><?php esc_html_e( 'Set to 0 to send a single alert per incident (no reminders until it recovers).', 'projectmakers-uptime-server-monitor' ); ?></p>
 									<p>
 										<label>
 											<input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[recovery_email]" value="1" <?php checked( $s['recovery_email'], 1 ); ?> />
-											<?php esc_html_e( 'Also send a recovery email when an issue clears', 'projectmakers-health-endpoint' ); ?>
+											<?php esc_html_e( 'Also send a recovery email when an issue clears', 'projectmakers-uptime-server-monitor' ); ?>
 										</label>
 									</p>
 								</td>
 							</tr>
 							<tr>
-								<th scope="row"><label for="he-token"><?php esc_html_e( 'Diagnostics token', 'projectmakers-health-endpoint' ); ?></label></th>
+								<th scope="row"><label for="he-token"><?php esc_html_e( 'Diagnostics token', 'projectmakers-uptime-server-monitor' ); ?></label></th>
 								<td>
 									<?php if ( $token_lock ) : ?>
-										<input type="text" class="regular-text" value="<?php esc_attr_e( 'Defined in wp-config.php (PROJECTMAKERS_HEALTH_ENDPOINT_TOKEN)', 'projectmakers-health-endpoint' ); ?>" disabled />
-										<p class="description"><?php esc_html_e( 'The wp-config.php constant takes precedence over this field.', 'projectmakers-health-endpoint' ); ?></p>
+										<input type="text" class="regular-text" value="<?php esc_attr_e( 'Defined in wp-config.php (PROJECTMAKERS_HEALTH_ENDPOINT_TOKEN)', 'projectmakers-uptime-server-monitor' ); ?>" disabled />
+										<p class="description"><?php esc_html_e( 'The wp-config.php constant takes precedence over this field.', 'projectmakers-uptime-server-monitor' ); ?></p>
 									<?php else : ?>
 										<input type="password" id="he-token" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[token]" value="<?php echo esc_attr( $s['token'] ); ?>" autocomplete="off" />
-										<p class="description"><?php esc_html_e( 'Unlocks the diagnostics payload. Leave empty to keep diagnostics off. For best security define PROJECTMAKERS_HEALTH_ENDPOINT_TOKEN in wp-config.php instead.', 'projectmakers-health-endpoint' ); ?></p>
+										<p class="description"><?php esc_html_e( 'Unlocks the diagnostics payload. Leave empty to keep diagnostics off. For best security define PROJECTMAKERS_HEALTH_ENDPOINT_TOKEN in wp-config.php instead.', 'projectmakers-uptime-server-monitor' ); ?></p>
 										<p>
-											<button type="submit" class="button" form="he-generate-token-form"><?php esc_html_e( 'Generate token', 'projectmakers-health-endpoint' ); ?></button>
+											<button type="submit" class="button" form="he-generate-token-form"><?php esc_html_e( 'Generate token', 'projectmakers-uptime-server-monitor' ); ?></button>
 										</p>
 									<?php endif; ?>
 								</td>
@@ -477,7 +477,7 @@ class ProjectMakers_Health_Endpoint_Settings {
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="he-inline">
 						<?php wp_nonce_field( 'projectmakers_health_endpoint_test_email' ); ?>
 						<input type="hidden" name="action" value="projectmakers_health_endpoint_test_email" />
-						<button type="submit" class="button"><?php esc_html_e( 'Send test email', 'projectmakers-health-endpoint' ); ?></button>
+						<button type="submit" class="button"><?php esc_html_e( 'Send test email', 'projectmakers-uptime-server-monitor' ); ?></button>
 					</form>
 				</div>
 
@@ -485,9 +485,9 @@ class ProjectMakers_Health_Endpoint_Settings {
 
 			<div class="he-footer">
 				<em>
-					<?php esc_html_e( 'Made with', 'projectmakers-health-endpoint' ); ?>
-					<span class="he-heart" aria-label="<?php esc_attr_e( 'love', 'projectmakers-health-endpoint' ); ?>">&hearts;</span>
-					<?php esc_html_e( 'by', 'projectmakers-health-endpoint' ); ?>
+					<?php esc_html_e( 'Made with', 'projectmakers-uptime-server-monitor' ); ?>
+					<span class="he-heart" aria-label="<?php esc_attr_e( 'love', 'projectmakers-uptime-server-monitor' ); ?>">&hearts;</span>
+					<?php esc_html_e( 'by', 'projectmakers-uptime-server-monitor' ); ?>
 					<a href="https://projectmakers.de" target="_blank" rel="noopener">ProjectMakers</a>
 				</em>
 			</div>
@@ -501,11 +501,11 @@ class ProjectMakers_Health_Endpoint_Settings {
 			return;
 		}
 		$map = array(
-			'testmail_ok'     => array( 'updated', __( 'Test email sent.', 'projectmakers-health-endpoint' ) ),
-			'testmail_fail'   => array( 'error', __( 'Test email could not be sent. Check the alert address and your mailer (e.g. WP Mail SMTP).', 'projectmakers-health-endpoint' ) ),
-			'ran'             => array( 'updated', __( 'Internal check executed.', 'projectmakers-health-endpoint' ) ),
-			'token_generated' => array( 'updated', __( 'Diagnostics token generated.', 'projectmakers-health-endpoint' ) ),
-			'token_locked'    => array( 'error', __( 'Diagnostics token is defined in wp-config.php and cannot be generated here.', 'projectmakers-health-endpoint' ) ),
+			'testmail_ok'     => array( 'updated', __( 'Test email sent.', 'projectmakers-uptime-server-monitor' ) ),
+			'testmail_fail'   => array( 'error', __( 'Test email could not be sent. Check the alert address and your mailer (e.g. WP Mail SMTP).', 'projectmakers-uptime-server-monitor' ) ),
+			'ran'             => array( 'updated', __( 'Internal check executed.', 'projectmakers-uptime-server-monitor' ) ),
+			'token_generated' => array( 'updated', __( 'Diagnostics token generated.', 'projectmakers-uptime-server-monitor' ) ),
+			'token_locked'    => array( 'error', __( 'Diagnostics token is defined in wp-config.php and cannot be generated here.', 'projectmakers-uptime-server-monitor' ) ),
 		);
 		if ( ! isset( $map[ $notice ] ) ) {
 			return;
@@ -528,7 +528,7 @@ class ProjectMakers_Health_Endpoint_Settings {
 
 	private function metric_row( $label, $metric, $key, $threshold ) {
 		if ( null === $metric ) {
-			$this->status_row( $label, true, __( 'n/a on this host', 'projectmakers-health-endpoint' ) );
+			$this->status_row( $label, true, __( 'n/a on this host', 'projectmakers-uptime-server-monitor' ) );
 			return;
 		}
 		$val = (float) $metric[ $key ];
@@ -573,14 +573,14 @@ class ProjectMakers_Health_Endpoint_Settings {
 		if ( $milliseconds < 1000 ) {
 			return sprintf(
 				/* translators: %d: duration in milliseconds */
-				_n( '%d ms', '%d ms', $milliseconds, 'projectmakers-health-endpoint' ),
+				_n( '%d ms', '%d ms', $milliseconds, 'projectmakers-uptime-server-monitor' ),
 				$milliseconds
 			);
 		}
 
 		return sprintf(
 			/* translators: %.2f: duration in seconds */
-			__( '%.2f s', 'projectmakers-health-endpoint' ),
+			__( '%.2f s', 'projectmakers-uptime-server-monitor' ),
 			$milliseconds / 1000
 		);
 	}

@@ -1,10 +1,10 @@
-=== ProjectMakers Health Endpoint ===
+=== ProjectMakers Uptime and Server Monitor ===
 Contributors: projectmakers
 Tags: health check, uptime, monitoring, diagnostics, cron
 Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,7 +12,7 @@ Lightweight public health endpoint and optional internal server monitoring for W
 
 == Description ==
 
-ProjectMakers Health Endpoint exposes a small public endpoint for uptime monitors and confirms that WordPress and the database are responding. The public payload is intentionally minimal and only returns status, database state, and time.
+ProjectMakers Uptime and Server Monitor exposes a small public endpoint for uptime monitors and confirms that WordPress and the database are responding. The public payload is intentionally minimal and only returns status, database state, and time.
 
 The plugin can also run internal server checks for database connectivity, disk usage, CPU load, and RAM usage. It can send email alerts when configured thresholds are breached.
 
@@ -35,7 +35,7 @@ The plugin does not connect to any external service and sends no data to third p
 
 == Installation ==
 
-1. Upload the plugin files to the `/wp-content/plugins/projectmakers-health-endpoint/` directory, or install the plugin ZIP through the WordPress Plugins screen.
+1. Upload the plugin files to the `/wp-content/plugins/projectmakers-uptime-server-monitor/` directory, or install the plugin ZIP through the WordPress Plugins screen.
 2. Activate the plugin through the **Plugins** screen in WordPress.
 3. Open **Health** in the WordPress admin menu.
 4. Copy one of the listed endpoint URLs into your uptime monitor.
@@ -69,10 +69,18 @@ No. The internal monitor is useful for local alerts, but an external uptime moni
 
 == Upgrade Notice ==
 
+= 2.3.0 =
+New plugin name and folder. Deactivate the old plugin first, then activate this one. Do not use Delete on the old plugin, it removes the shared settings.
+
 = 2.2.0 =
 Settings move to prefixed option names automatically. If a monitor uses /wp-json/health/v1/check, switch it to /wp-json/projectmakers-health-endpoint/v1/check.
 
 == Changelog ==
+
+= 2.3.0 =
+
+* Renamed the plugin to ProjectMakers Uptime and Server Monitor, with the new slug, folder and text domain projectmakers-uptime-server-monitor.
+* Endpoint URLs, settings, constants and filters are unchanged.
 
 = 2.2.0 =
 

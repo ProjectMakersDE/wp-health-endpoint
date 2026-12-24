@@ -47,7 +47,7 @@ class ProjectMakers_Health_Endpoint_Monitor {
 					'interval' => (int) $seconds,
 					'display'  => sprintf(
 						/* translators: %s: interval label, e.g. "5 minutes" */
-						__( 'Every %s (Health Endpoint)', 'projectmakers-health-endpoint' ),
+						__( 'Every %s (ProjectMakers Uptime and Server Monitor)', 'projectmakers-uptime-server-monitor' ),
 						ProjectMakers_Health_Endpoint_Settings::format_interval( $seconds )
 					),
 				);
@@ -194,13 +194,13 @@ class ProjectMakers_Health_Endpoint_Monitor {
 		$breaches = array();
 
 		if ( $this->down_streak( $state['samples'], self::DB_CONFIRM ) ) {
-			$breaches['db'] = __( 'Database is not reachable.', 'projectmakers-health-endpoint' );
+			$breaches['db'] = __( 'Database is not reachable.', 'projectmakers-uptime-server-monitor' );
 		}
 
 		if ( $disk && $this->over_streak( $state['samples'], 'disk', (int) $s['disk_threshold'], self::DISK_CONFIRM ) ) {
 			$breaches['disk'] = sprintf(
 				/* translators: 1: used %, 2: threshold %, 3: free MB */
-				__( 'Disk usage %1$s%% reached the %2$d%% limit (%3$s MB free).', 'projectmakers-health-endpoint' ),
+				__( 'Disk usage %1$s%% reached the %2$d%% limit (%3$s MB free).', 'projectmakers-uptime-server-monitor' ),
 				$disk['used_pct'],
 				(int) $s['disk_threshold'],
 				number_format_i18n( $disk['free_mb'] )
@@ -210,7 +210,7 @@ class ProjectMakers_Health_Endpoint_Monitor {
 		if ( $this->sustained( $state['samples'], 'cpu', (int) $s['cpu_threshold'], (int) $s['cpu_minutes'], $now ) ) {
 			$breaches['cpu'] = sprintf(
 				/* translators: 1: current %, 2: threshold %, 3: minutes */
-				__( 'CPU load %1$s%% per core has stayed above %2$d%% for ~%3$d min.', 'projectmakers-health-endpoint' ),
+				__( 'CPU load %1$s%% per core has stayed above %2$d%% for ~%3$d min.', 'projectmakers-uptime-server-monitor' ),
 				$cpu ? $cpu['pct'] : '?',
 				(int) $s['cpu_threshold'],
 				(int) $s['cpu_minutes']
@@ -220,7 +220,7 @@ class ProjectMakers_Health_Endpoint_Monitor {
 		if ( $this->sustained( $state['samples'], 'ram', (int) $s['ram_threshold'], (int) $s['ram_minutes'], $now ) ) {
 			$breaches['ram'] = sprintf(
 				/* translators: 1: current %, 2: threshold %, 3: minutes */
-				__( 'RAM usage %1$s%% has stayed above %2$d%% for ~%3$d min.', 'projectmakers-health-endpoint' ),
+				__( 'RAM usage %1$s%% has stayed above %2$d%% for ~%3$d min.', 'projectmakers-uptime-server-monitor' ),
 				$ram ? $ram['used_pct'] : '?',
 				(int) $s['ram_threshold'],
 				(int) $s['ram_minutes']
@@ -413,10 +413,10 @@ class ProjectMakers_Health_Endpoint_Monitor {
 
 	private function labels() {
 		return array(
-			'db'   => __( 'Database', 'projectmakers-health-endpoint' ),
-			'disk' => __( 'Disk space', 'projectmakers-health-endpoint' ),
-			'cpu'  => __( 'CPU load', 'projectmakers-health-endpoint' ),
-			'ram'  => __( 'Memory (RAM)', 'projectmakers-health-endpoint' ),
+			'db'   => __( 'Database', 'projectmakers-uptime-server-monitor' ),
+			'disk' => __( 'Disk space', 'projectmakers-uptime-server-monitor' ),
+			'cpu'  => __( 'CPU load', 'projectmakers-uptime-server-monitor' ),
+			'ram'  => __( 'Memory (RAM)', 'projectmakers-uptime-server-monitor' ),
 		);
 	}
 
@@ -461,7 +461,7 @@ class ProjectMakers_Health_Endpoint_Monitor {
 			sprintf( 'Since:   %s UTC', gmdate( 'Y-m-d H:i:s', $since ? $since : $now ) ),
 			sprintf( 'Now:     %s UTC', gmdate( 'Y-m-d H:i:s', $now ) ),
 			'',
-			'-- Health Endpoint',
+			'-- ProjectMakers Uptime and Server Monitor',
 		);
 
 		wp_mail( $recipients, $subject, implode( "\n", $lines ) );
@@ -470,7 +470,7 @@ class ProjectMakers_Health_Endpoint_Monitor {
 	private function send_recovery( $recipients, $label, $since, $now ) {
 		$subject = sprintf( '[Health] %s - %s recovered', $this->site_label(), $label );
 
-		$duration = $since ? human_time_diff( $since, $now ) : __( 'unknown', 'projectmakers-health-endpoint' );
+		$duration = $since ? human_time_diff( $since, $now ) : __( 'unknown', 'projectmakers-uptime-server-monitor' );
 
 		$lines = array(
 			sprintf( '%s is back to normal.', $label ),
@@ -480,7 +480,7 @@ class ProjectMakers_Health_Endpoint_Monitor {
 			sprintf( 'Duration: %s', $duration ),
 			sprintf( 'Now:      %s UTC', gmdate( 'Y-m-d H:i:s', $now ) ),
 			'',
-			'-- Health Endpoint',
+			'-- ProjectMakers Uptime and Server Monitor',
 		);
 
 		wp_mail( $recipients, $subject, implode( "\n", $lines ) );
@@ -511,14 +511,14 @@ class ProjectMakers_Health_Endpoint_Monitor {
 
 		$subject = sprintf( '[Health] %s - test email', $this->site_label() );
 		$lines   = array(
-			'This is a test alert from the Health Endpoint plugin.',
+			'This is a test alert from the ProjectMakers Uptime and Server Monitor plugin.',
 			'If you received this, email alerts are working.',
 			'',
 			sprintf( 'Site:   %s', home_url( '/' ) ),
 			sprintf( 'Server: %s', $this->server_name() ),
 			sprintf( 'Now:    %s UTC', gmdate( 'Y-m-d H:i:s', time() ) ),
 			'',
-			'-- Health Endpoint',
+			'-- ProjectMakers Uptime and Server Monitor',
 		);
 
 		return (bool) wp_mail( $recipients, $subject, implode( "\n", $lines ) );

@@ -4,7 +4,7 @@
  *
  * Why: when WordPress cannot reach the database at bootstrap, core calls dead_db()
  * and renders this file (if present) INSTEAD of dying with a generic HTTP 500 page -
- * and this happens BEFORE any plugin loads. Without it, the Health Endpoint plugin
+ * and this happens BEFORE any plugin loads. Without it, the ProjectMakers Uptime and Server Monitor plugin
  * never runs during a full DB outage, so the health URL would return WordPress's
  * own 500 error page rather than the plugin's 503 JSON.
  *

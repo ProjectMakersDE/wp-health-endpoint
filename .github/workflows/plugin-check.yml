@@ -45,7 +45,7 @@ jobs:
       - name: Stage plugin files
         run: |
           set -euo pipefail
-          SLUG="projectmakers-health-endpoint"
+          SLUG="projectmakers-uptime-server-monitor"
           rm -rf build
           mkdir -p "build/${SLUG}"
 
@@ -85,11 +85,11 @@ jobs:
       - name: Install plugins
         run: |
           set -euo pipefail
-          cp -R "$GITHUB_WORKSPACE/build/projectmakers-health-endpoint" /tmp/wordpress/wp-content/plugins/projectmakers-health-endpoint
+          cp -R "$GITHUB_WORKSPACE/build/projectmakers-uptime-server-monitor" /tmp/wordpress/wp-content/plugins/projectmakers-uptime-server-monitor
 
           cd /tmp/wordpress
           wp plugin install plugin-check --activate --allow-root
-          wp plugin activate projectmakers-health-endpoint --allow-root
+          wp plugin activate projectmakers-uptime-server-monitor --allow-root
 
       - name: Run WordPress Plugin Check
         run: |
@@ -100,10 +100,10 @@ jobs:
           wp plugin list-checks --allow-root
           wp plugin list-check-categories --allow-root
 
-          wp plugin check projectmakers-health-endpoint \
+          wp plugin check projectmakers-uptime-server-monitor \
             --format=json \
             --categories=accessibility,general,performance,plugin_repo,security \
-            --slug=projectmakers-health-endpoint \
+            --slug=projectmakers-uptime-server-monitor \
             --require=./wp-content/plugins/plugin-check/cli.php \
             --allow-root \
             > "$RUNNER_TEMP/plugin-check-results.json"
