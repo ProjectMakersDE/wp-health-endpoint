@@ -1,9 +1,45 @@
-# WordPress.org Review: Status And Fixes In 2.2.0
+# WordPress.org Review: Status And Fixes
 
-State of 2026-12-19. This page records why the WordPress.org submission of
-ProjectMakers Health Endpoint is still pending, what 2.2.0 changes for the
-re-submission, and how each point was checked. The `docs/` folder is excluded
-from the plugin ZIP.
+The `docs/` folder is excluded from the plugin ZIP.
+
+## Review Of 2026-12-23 And 2.3.0
+
+The Plugins Team answered the 2.2.0 submission with an automated pre-review
+(`AUTOPREREVIEW TRM`). The only open point is the name, no code issue was
+reported. Deadline: 90 days, about 2027-03-23.
+
+- **Too similar:** "ProjectMakers Health Endpoint" resembles the existing
+  plugin `health-endpoint`, which does the same thing.
+- **Possible trademark:** "ProjectMakers" is our own company. The reply says so.
+
+Version 2.3.0 takes the name the team suggested: display name "ProjectMakers
+Uptime and Server Monitor", slug, folder, main file and text domain
+`projectmakers-uptime-server-monitor`. The slug was free on 2026-12-24.
+
+Unchanged on purpose, because these names are already unique and a change
+would break monitors and settings: the prefix `projectmakers_health_endpoint`,
+the constants, the REST namespace `projectmakers-health-endpoint/v1`, the
+admin page slug and `/health`.
+
+Checked on 2026-12-24 on WordPress 7.2 (PHP 8.3, MariaDB 11):
+
+- Plugin Check with `--include-experimental`: no errors, no warnings.
+- Switch from 2.2.0: deactivate old, activate new. Settings identical, cron
+  event back on the stored interval, all endpoint URLs answer 200, token
+  diagnostics and admin page work. Uninstall leaves no options and no cron.
+- Activating 2.3.0 while 2.2.0 is active is refused by WordPress ("Cannot
+  redeclare"), the site stays up.
+- **Delete** on the old plugin would remove the shared settings. Remove its
+  folder by SSH instead, see the README.
+
+Open: upload of the 2.3.0 ZIP, then the reply
+([wordpress-org-reply-draft.md](wordpress-org-reply-draft.md)) in the review
+thread, then the switch on sachsersatzteile.de and saxonette-ersatzteile.de.
+
+## Earlier State: 2.2.0 (2026-12-19)
+
+This part records why the submission was pending before 2.2.0, what 2.2.0
+changed, and how each point was checked.
 
 ## Where The Review Stands
 

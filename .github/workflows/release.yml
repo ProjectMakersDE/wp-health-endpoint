@@ -26,7 +26,7 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="${{ steps.ver.outputs.version }}"
-          SLUG="projectmakers-health-endpoint"
+          SLUG="projectmakers-uptime-server-monitor"
           mkdir -p "build/${SLUG}"
 
           rsync -a ./ "build/${SLUG}/" \
@@ -41,23 +41,23 @@ jobs:
             --exclude 'build'
 
           # Force the version in the artifact to match the tag (single source of truth).
-          sed -i -E "s/^( \* Version:[[:space:]]*).*/\1${VERSION}/" "build/${SLUG}/health-endpoint.php"
-          sed -i -E "s/(PROJECTMAKERS_HEALTH_ENDPOINT_VERSION', ')[^']*/\1${VERSION}/" "build/${SLUG}/health-endpoint.php"
+          sed -i -E "s/^( \* Version:[[:space:]]*).*/\1${VERSION}/" "build/${SLUG}/projectmakers-uptime-server-monitor.php"
+          sed -i -E "s/(PROJECTMAKERS_HEALTH_ENDPOINT_VERSION', ')[^']*/\1${VERSION}/" "build/${SLUG}/projectmakers-uptime-server-monitor.php"
 
           # Sanity check that the header now matches the tag.
-          grep -q " \* Version:[[:space:]]*${VERSION}\$" "build/${SLUG}/health-endpoint.php"
+          grep -q " \* Version:[[:space:]]*${VERSION}\$" "build/${SLUG}/projectmakers-uptime-server-monitor.php"
 
       - name: Create ZIP
         run: |
           set -euo pipefail
           cd build
-          zip -r "../projectmakers-health-endpoint.zip" "projectmakers-health-endpoint" >/dev/null
+          zip -r "../projectmakers-uptime-server-monitor.zip" "projectmakers-uptime-server-monitor" >/dev/null
           cd ..
-          ls -l projectmakers-health-endpoint.zip
+          ls -l projectmakers-uptime-server-monitor.zip
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          name: ProjectMakers Health Endpoint ${{ steps.ver.outputs.version }}
+          name: ProjectMakers Uptime and Server Monitor ${{ steps.ver.outputs.version }}
           generate_release_notes: true
-          files: projectmakers-health-endpoint.zip
+          files: projectmakers-uptime-server-monitor.zip

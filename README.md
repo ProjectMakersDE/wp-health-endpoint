@@ -1,8 +1,8 @@
-# ProjectMakers Health Endpoint
+# ProjectMakers Uptime and Server Monitor
 
 Lightweight WordPress health and uptime endpoint with optional internal server monitoring.
 
-ProjectMakers Health Endpoint exposes a small public endpoint that confirms WordPress and the database are responding. It can also run internal checks for database connectivity, disk usage, CPU load, and RAM usage, then send email alerts when configured thresholds are breached.
+ProjectMakers Uptime and Server Monitor exposes a small public endpoint that confirms WordPress and the database are responding. It can also run internal checks for database connectivity, disk usage, CPU load, and RAM usage, then send email alerts when configured thresholds are breached.
 
 The plugin is designed for public open-source use: public responses stay minimal, diagnostics require a token, and repository documentation uses generic examples only.
 
@@ -34,28 +34,28 @@ The WordPress.org-facing plugin name starts with `ProjectMakers` to avoid a gene
 - Email alerts with sustained-threshold detection, cooldown, and recovery notifications.
 - Admin page for live status, endpoint URLs, monitoring settings, diagnostics token, and token generation.
 - Optional `db-error.php` drop-in for consistent health responses when the database is unavailable during WordPress bootstrap.
-- Translation-ready WordPress strings through the `projectmakers-health-endpoint` text domain.
+- Translation-ready WordPress strings through the `projectmakers-uptime-server-monitor` text domain.
 
 ## Installation
 
-This plugin is a normal WordPress plugin directory named `projectmakers-health-endpoint`.
+This plugin is a normal WordPress plugin directory named `projectmakers-uptime-server-monitor`.
 
 ### Option A: Install a Release ZIP
 
-Download `projectmakers-health-endpoint.zip` from the [GitHub Releases](https://github.com/ProjectMakersDE/wp-health-endpoint/releases), then upload it in WordPress under **Plugins > Add New > Upload Plugin**.
+Download `projectmakers-uptime-server-monitor.zip` from the [GitHub Releases](https://github.com/ProjectMakersDE/wp-health-endpoint/releases), then upload it in WordPress under **Plugins > Add New > Upload Plugin**.
 
 ### Option B: Install by SFTP or SSH
 
-Copy the plugin directory to `wp-content/plugins/projectmakers-health-endpoint/`, then activate it in WordPress.
+Copy the plugin directory to `wp-content/plugins/projectmakers-uptime-server-monitor/`, then activate it in WordPress.
 
 ```bash
-rsync -a projectmakers-health-endpoint/ user@server:/var/www/example-site/wp-content/plugins/projectmakers-health-endpoint/
+rsync -a projectmakers-uptime-server-monitor/ user@server:/var/www/example-site/wp-content/plugins/projectmakers-uptime-server-monitor/
 ```
 
 ### Option C: Install with WP-CLI
 
 ```bash
-wp plugin install https://github.com/ProjectMakersDE/wp-health-endpoint/releases/latest/download/projectmakers-health-endpoint.zip --activate
+wp plugin install https://github.com/ProjectMakersDE/wp-health-endpoint/releases/latest/download/projectmakers-uptime-server-monitor.zip --activate
 ```
 
 Activation flushes WordPress rewrite rules so `/health` works immediately. If `/health` returns `404`, save **Settings > Permalinks** once, or use the query-string or REST endpoint variants.
@@ -190,7 +190,7 @@ Example diagnostics payload:
   "db": "connected",
   "time": "2026-06-04T09:12:00+00:00",
   "detail": {
-    "plugin_version": "2.2.0",
+    "plugin_version": "2.3.0",
     "php_version": "8.4.0",
     "wp_version": "6.7",
     "object_cache": "external",
@@ -286,7 +286,17 @@ Without full-page caching, `/health` is fine.
 
 ## Translation
 
-The plugin uses WordPress internationalization functions with the `projectmakers-health-endpoint` text domain. English is the source language. Translation files can be added under `languages/`.
+The plugin uses WordPress internationalization functions with the `projectmakers-uptime-server-monitor` text domain. English is the source language. Translation files can be added under `languages/`.
+
+## Upgrading From 2.2.0
+
+Version 2.3.0 has a new name, folder and main file. WordPress treats it as a different plugin, so the switch is done once by hand. Endpoint URLs, settings, constants and filters are unchanged.
+
+1. Deactivate ProjectMakers Health Endpoint. Both versions cannot be active at the same time.
+2. Install and activate ProjectMakers Uptime and Server Monitor. It picks up the existing settings and schedules the monitoring again.
+3. Remove the old folder `wp-content/plugins/projectmakers-health-endpoint/` by SFTP or SSH.
+
+Do not use **Delete** on the WordPress plugins screen for the old plugin. It runs the uninstall routine, which removes the settings that both versions share.
 
 ## Upgrading From 2.1.x
 
@@ -302,6 +312,11 @@ Version 2.2.0 prefixes every name the plugin registers, as required by the WordP
 The pretty `/health` URL is unchanged. Monitors that use the old REST route must be switched to the new one.
 
 ## Changelog
+
+### 2.3.0
+
+- Renamed the plugin to ProjectMakers Uptime and Server Monitor, with the new slug, folder and text domain `projectmakers-uptime-server-monitor`.
+- Endpoint URLs, settings, constants and filters are unchanged.
 
 ### 2.2.0
 

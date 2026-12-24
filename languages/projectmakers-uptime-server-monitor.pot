@@ -8,43 +8,43 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T02:40:19+00:00\n"
-"Project-Id-Version: ProjectMakers Health Endpoint 2.2.0\n"
+"POT-Creation-Date: 2026-12-24T05:21:42+00:00\n"
+"Project-Id-Version: ProjectMakers Uptime and Server Monitor 2.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ProjectMakersDE/wp-health-endpoint/issues\n"
-"X-Domain: projectmakers-health-endpoint\n"
+"X-Domain: projectmakers-uptime-server-monitor\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: health-endpoint.php:3
+#: projectmakers-uptime-server-monitor.php:3
 #: includes/class-settings.php:189
 #: includes/class-settings.php:291
-msgid "ProjectMakers Health Endpoint"
+msgid "ProjectMakers Uptime and Server Monitor"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: health-endpoint.php:4
+#: projectmakers-uptime-server-monitor.php:4
 msgid "https://github.com/ProjectMakersDE/wp-health-endpoint"
 msgstr ""
 
 #. Description of the plugin
-#: health-endpoint.php:5
+#: projectmakers-uptime-server-monitor.php:5
 msgid "Lightweight public health/uptime endpoint plus internal server monitoring (DB, disk, CPU, RAM) with email alerts and token-protected diagnostics."
 msgstr ""
 
 #. Author of the plugin
-#: health-endpoint.php:7
+#: projectmakers-uptime-server-monitor.php:7
 msgid "ProjectMakers"
 msgstr ""
 
 #. Author URI of the plugin
-#: health-endpoint.php:8
+#: projectmakers-uptime-server-monitor.php:8
 msgid "https://projectmakers.de"
 msgstr ""
 
 #. translators: %s: interval label, e.g. "5 minutes"
 #: includes/class-monitor.php:50
 #, php-format
-msgid "Every %s (Health Endpoint)"
+msgid "Every %s (ProjectMakers Uptime and Server Monitor)"
 msgstr ""
 
 #: includes/class-monitor.php:197
