@@ -32,7 +32,10 @@ Checked on 2026-12-24 on WordPress 7.2 (PHP 8.3, MariaDB 11):
 - **Delete** on the old plugin would remove the shared settings. Remove its
   folder by SSH instead, see the README.
 
-Open: upload of the 2.3.0 ZIP, then the reply
+Uploaded on 2026-12-24 through the account `projectmakers`, confirmed by the
+submission page. The assigned slug there is still the old one.
+
+Open: the reply
 ([wordpress-org-reply-draft.md](wordpress-org-reply-draft.md)) in the review
 thread, then the switch on sachsersatzteile.de and saxonette-ersatzteile.de.
 
